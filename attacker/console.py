@@ -32,7 +32,8 @@ import httpx  # noqa: E402
 
 from app.target import simulator as sim  # noqa: E402  (chỉ dùng các hàm kịch bản, chạy qua mạng thật)
 
-PORT = int(os.getenv("ATTACK_PORT", "8800"))
+PORT = int(os.getenv("ATTACK_PORT") or os.getenv("PORT", "8800"))  # Render đặt PORT; local mặc định 8800
+BIND = os.getenv("ATTACK_BIND", "127.0.0.1")  # local chỉ nghe localhost; đặt 0.0.0.0 khi chạy trên host
 API = os.getenv("SECOPS_URL", "http://127.0.0.1:8000").rstrip("/")
 ALLOWED = {"127.0.0.1", "localhost"} | {h.strip() for h in os.getenv("ATTACK_ALLOWED_HOSTS", "").split(",") if h.strip()}
 TECH = {"brute_force": "T1110", "ipn_forgery": "T1657", "idor": "T1213", "exploit_scan": "T1190", "account_takeover": "T1078",
@@ -225,7 +226,7 @@ class H(BaseHTTPRequestHandler):
 
 def main():
     discover()
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
+    srv = ThreadingHTTPServer((BIND, PORT), H)
     url = f"http://127.0.0.1:{PORT}"
     print(f"Bảng điều khiển tấn công: {url}\nMục tiêu: {state['target'] or '(chưa có)'}\nCtrl+C để dừng.")
     if "--no-browser" not in sys.argv:

@@ -15,6 +15,7 @@ RUN pip install --no-cache-dir -r backend/requirements.txt
 COPY backend/ backend/
 COPY rules/ rules/
 COPY samples/ samples/
+COPY attacker/ attacker/
 COPY --from=web /web/out web/out
 RUN useradd -m app && chown -R app /app
 USER app
