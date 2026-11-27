@@ -1,0 +1,97 @@
+{
+  "properties": {
+    "id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Id"
+    },
+    "kind": {
+      "enum": [
+        "exposure",
+        "anomaly"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Score",
+      "type": "number"
+    },
+    "attack_type": {
+      "default": "",
+      "title": "Attack Type",
+      "type": "string"
+    },
+    "technique": {
+      "default": "",
+      "title": "Technique",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "explanation": {
+      "default": "",
+      "title": "Explanation",
+      "type": "string"
+    },
+    "vuln_id": {
+      "default": "",
+      "title": "Vuln Id",
+      "type": "string"
+    },
+    "due_date": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Due Date"
+    },
+    "remediation": {
+      "default": "",
+      "title": "Remediation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "title",
+    "severity",
+    "score"
+  ],
+  "title": "Finding",
+  "type": "object"
+}

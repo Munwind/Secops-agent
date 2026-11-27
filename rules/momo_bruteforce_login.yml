@@ -1,0 +1,22 @@
+title: Dò mật khẩu hàng loạt vào API đăng nhập ví
+id: 6c3f6b0e-1a51-4d8e-9a77-0d3c1a2b9f01
+status: experimental
+description: Nhiều lần đăng nhập thất bại từ một IP trong 5 phút (rule R-BRUTE, tầng thống kê)
+author: SecOps Agents
+logsource:
+  product: momo-mini
+  service: wallet-api
+detection:
+  selection:
+    event_type: login
+    result: fail
+  timeframe: 5m
+  condition: selection | count() by ip >= 5
+falsepositives:
+  - Người dùng thật quên mật khẩu (Log Anomaly Agent loại trừ)
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110
+  - attack.t1110.001
+  - attack.t1110.003

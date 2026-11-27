@@ -1,0 +1,14 @@
+{
+  "properties": {
+    "summary_vi": {
+      "minLength": 5,
+      "title": "Summary Vi",
+      "type": "string"
+    }
+  },
+  "required": [
+    "summary_vi"
+  ],
+  "title": "VulnSummary",
+  "type": "object"
+}

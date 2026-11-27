@@ -1,0 +1,21 @@
+title: Dò mã OTP hoặc dội yêu cầu OTP vào một tài khoản
+id: 5d0e3b1a-7c42-4a19-9f6b-2a8c4e7d1b30
+status: experimental
+description: Trong 10 phút, một tài khoản có từ 3 lần nhập sai OTP hoặc từ 5 lần yêu cầu gửi OTP. Rule R-OTP.
+author: SecOps Agents
+logsource:
+  category: application
+  product: ewallet
+detection:
+  selection:
+    extra.reason:
+      - otp_invalid
+      - step_up_otp_sent
+  condition: selection | count() by user >= 3
+timeframe: 10m
+falsepositives:
+  - Người dùng nhập nhầm OTP một hai lần rồi nhập đúng
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1621

@@ -1,0 +1,14 @@
+{
+  "name": "shop-checkout-demo",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "express": "4.17.1",
+    "lodash": "4.17.20",
+    "axios": "0.21.0",
+    "jsonwebtoken": "8.5.1",
+    "jquery": "3.4.1",
+    "minimist": "1.2.5",
+    "dayjs": "1.11.10"
+  }
+}

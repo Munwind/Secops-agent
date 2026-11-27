@@ -1,0 +1,27 @@
+title: Đăng nhập thiết bị lạ rồi thêm người thụ hưởng và chuyển tiền
+id: 9d2c7e41-3a6b-4f8d-b5e2-1c0a9f7d6e04
+status: experimental
+description: Chuỗi đăng nhập thành công từ thiết bị mới/máy giả lập, thêm người thụ hưởng, chuyển tiền trong 15 phút (rule R-ATO)
+author: SecOps Agents
+logsource:
+  product: momo-mini
+  service: wallet-api
+detection:
+  login_new_device:
+    event_type: login
+    result: success
+    extra.new_device: true
+  add_beneficiary:
+    event_type: beneficiary_add
+  transfer:
+    event_type: transfer
+  timeframe: 15m
+  condition: login_new_device and add_beneficiary and transfer | by user
+falsepositives:
+  - Người dùng đổi điện thoại thật và chuyển số tiền nhỏ
+level: critical
+tags:
+  - attack.initial_access
+  - attack.t1078
+  - attack.impact
+  - attack.t1657

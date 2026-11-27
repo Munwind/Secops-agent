@@ -1,0 +1,32 @@
+title: Xóa bản sao bóng hoặc đổi tên tệp hàng loạt trên một máy (mã hóa dữ liệu đòi tiền)
+id: ff805266-f599-4dee-b333-171a2e1125f7
+status: experimental
+description: Lệnh xóa bản sao bóng, xóa danh mục sao lưu hoặc tắt khôi phục hệ thống; hoặc một tiến trình ghi, đổi tên, xóa từ 100 tệp trong 5 phút trên một máy. Rule R-RANSOM.
+author: SecOps Agents
+logsource:
+  product: windows
+  category: edr
+detection:
+  shadow_delete:
+    event_type: edr_process
+    extra.cmdline|contains:
+      - 'delete shadows'
+      - 'shadowcopy delete'
+      - 'recoveryenabled no'
+      - 'delete catalog'
+  mass_file:
+    event_type: edr_file
+    extra.op:
+      - write
+      - rename
+      - delete
+  condition: shadow_delete or (mass_file | count() by extra.host, extra.process >= 100)
+timeframe: 5m
+falsepositives:
+  - Phần mềm sao lưu ghi nhiều tệp hoặc xóa bản sao bóng cũ theo chính sách lưu giữ
+  - Triển khai bản mới ghi đè nhiều tệp ứng dụng
+level: critical
+tags:
+  - attack.impact
+  - attack.t1486
+  - attack.t1490

@@ -1,0 +1,19 @@
+title: Vé TGT có thời hạn vượt chính sách của miền (vé tự tạo)
+id: e88f6f67-ffb4-4af8-b143-77c84dd739dc
+status: experimental
+description: Vé TGT được trình ra khi xin vé dịch vụ có thời hạn lớn hơn 10 giờ cộng 5 phút chênh lệch đồng hồ (chính sách mặc định), hoặc đã quá 7 ngày gia hạn. Trường thời hạn vé lấy từ cảm biến Kerberos trên DC, không có trong event 4769 gốc. Rule R-TICKET.
+author: SecOps Agents
+logsource:
+  product: windows
+  category: kerberos_sensor
+detection:
+  selection:
+    EventID: 4769
+    tgt_lifetime_h|gt: 10.08
+  condition: selection
+falsepositives:
+  - Chính sách thời hạn vé của miền vừa được đổi nhưng rule chưa cập nhật
+level: critical
+tags:
+  - attack.credential_access
+  - attack.t1558.001

@@ -1,0 +1,41 @@
+{
+  "description": "Log Anomaly Agent: tự nhận diện trường của log định dạng lạ.",
+  "properties": {
+    "delimiter": {
+      "default": "",
+      "title": "Delimiter",
+      "type": "string"
+    },
+    "regex": {
+      "default": "",
+      "title": "Regex",
+      "type": "string"
+    },
+    "fields": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      },
+      "title": "Fields",
+      "type": "object"
+    },
+    "ts_format": {
+      "default": "",
+      "title": "Ts Format",
+      "type": "string"
+    },
+    "note_vi": {
+      "default": "",
+      "title": "Note Vi",
+      "type": "string"
+    }
+  },
+  "title": "FieldMapping",
+  "type": "object"
+}

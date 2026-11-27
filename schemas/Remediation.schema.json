@@ -1,0 +1,30 @@
+{
+  "description": "Exposure Agent: hướng xử lý cụ thể.",
+  "properties": {
+    "upgrade_to": {
+      "default": "",
+      "title": "Upgrade To",
+      "type": "string"
+    },
+    "workaround_vi": {
+      "default": "",
+      "title": "Workaround Vi",
+      "type": "string"
+    },
+    "why_important_vi": {
+      "default": "",
+      "title": "Why Important Vi",
+      "type": "string"
+    },
+    "remediation_vi": {
+      "minLength": 5,
+      "title": "Remediation Vi",
+      "type": "string"
+    }
+  },
+  "required": [
+    "remediation_vi"
+  ],
+  "title": "Remediation",
+  "type": "object"
+}

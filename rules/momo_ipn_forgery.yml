@@ -1,0 +1,23 @@
+title: IPN thanh toán sai chữ ký hoặc lệch số tiền
+id: 0b7d4a52-77c2-4f2b-8f0e-9e5d2a1c4b02
+status: experimental
+description: IPN gửi tới merchant có chữ ký HMAC-SHA256 sai, lệch số tiền hoặc gửi lặp (rule R-IPN)
+author: SecOps Agents
+logsource:
+  product: momo-mini
+  service: merchant-ipn
+detection:
+  bad_sig:
+    event_type: ipn
+    extra.sig_valid: false
+  bad_amount:
+    event_type: ipn
+    extra.amount_match: false
+  timeframe: 10m
+  condition: (bad_sig or bad_amount) | count() by ip >= 2
+falsepositives:
+  - Merchant gửi lại IPN hợp lệ (retry)
+level: critical
+tags:
+  - attack.impact
+  - attack.t1657

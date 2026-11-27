@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng điều khiển tấn công</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0a0b0d; --panel: #111317; --line: #23262d; --text: #d7dde5; --muted: #7b8494; --green: #3ddc84; --red: #ff5c7a; --amber: #ffb547; --cyan: #5cc8ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: "JetBrains Mono", Consolas, monospace; }
+  header { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  header .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); }
+  header h1 { font-size: 15px; margin: 0; letter-spacing: .08em; text-transform: uppercase; }
+  header .warn { margin-left: auto; font-size: 12px; color: var(--amber); }
+  .wrap { display: grid; grid-template-columns: 380px 1fr; height: calc(100% - 52px); }
+  aside { border-right: 1px solid var(--line); padding: 16px; overflow: auto; }
+  .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin: 4px 0 6px; }
+  .tgt { display: flex; gap: 6px; }
+  input { flex: 1; min-width: 0; background: #0d0f12; border: 1px solid var(--line); color: var(--green); padding: 8px 10px; border-radius: 6px; font: 12.5px "JetBrains Mono", monospace; }
+  button { font: 600 12.5px "JetBrains Mono", monospace; cursor: pointer; border-radius: 6px; border: 1px solid var(--line); background: #171a20; color: var(--text); padding: 8px 10px; }
+  button:hover { border-color: var(--green); color: var(--green); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .atk { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 11px 12px; font-family: "Be Vietnam Pro", sans-serif; }
+  .atk b { display: flex; justify-content: space-between; font-size: 14px; }
+  .atk b span { font: 600 11px "JetBrains Mono", monospace; color: var(--cyan); }
+  .atk small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; margin-top: 4px; line-height: 1.45; }
+  .atk.run { border-color: var(--red); box-shadow: inset 3px 0 0 var(--red); }
+  main { display: flex; flex-direction: column; min-width: 0; }
+  #term { flex: 1; overflow: auto; padding: 14px 18px; font-size: 13px; line-height: 1.6; }
+  .ln { white-space: pre-wrap; word-break: break-all; }
+  .t { color: var(--muted); } .ip { color: var(--cyan); } .vic { color: #9aa4b2; } .m { color: #fff; font-weight: 700; }
+  .s2 { color: var(--green); } .s4 { color: var(--amber); } .s5 { color: var(--red); } .n { color: var(--muted); }
+  .hd { color: var(--red); font-weight: 700; margin-top: 10px; } .ds { color: #c9b6c2; } .ok { color: var(--green); font-weight: 700; } .sy { color: var(--amber); }
+  footer { border-top: 1px solid var(--line); padding: 8px 18px; font-size: 12px; color: var(--muted); display: flex; gap: 18px; }
+  .cur::after { content: "▋"; color: var(--green); animation: b 1s steps(1) infinite; } @keyframes b { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+<header><span class="dot"></span><h1>Bảng điều khiển tấn công · giả lập</h1><span class="warn">Chỉ nhắm vào ví mẫu của bản demo. Không dùng với hệ thống khác.</span></header>
+<div class="wrap">
+  <aside>
+    <div class="lbl">Mục tiêu</div>
+    <div class="tgt"><input id="tgt" spellcheck="false"><button id="set">Đặt</button></div>
+    <div style="display:flex;gap:6px;margin-top:6px"><button id="disc">Dò lại</button><button id="reset">Đặt lại ví mẫu</button><button id="clr">Xóa màn hình</button></div>
+    <div class="lbl" style="margin-top:18px">Chiến dịch tấn công</div>
+    <div id="list"></div>
+  </aside>
+  <main>
+    <div id="term"></div>
+    <footer><span id="st">sẵn sàng</span><span id="cnt">0 request</span><span id="sec"></span></footer>
+  </main>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const term = $("term");
+let n = 0, running = "";
+function line(html) { const d = document.createElement("div"); d.className = "ln"; d.innerHTML = html; term.appendChild(d); term.scrollTop = term.scrollHeight; }
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+async function post(path, body) { const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) }); return [r.status, await r.json().catch(() => ({}))]; }
+function mark() { document.querySelectorAll(".atk").forEach((b) => { b.classList.toggle("run", b.dataset.id === running); b.disabled = !!running; }); $("st").textContent = running ? "đang tấn công: " + running : "sẵn sàng"; }
+async function load() {
+  const c = await (await fetch("/config")).json();
+  $("tgt").value = c.target; $("sec").textContent = "SecOps: " + c.secops;
+  const btn = (s) => `<button class="atk" data-id="${esc(s.id)}"><b>${esc(s.name)}<span>${esc(s.tech)}</span></b><small>${esc(s.desc)}</small></button>`;
+  $("list").innerHTML = Object.entries(c.groups || { wallet: "" }).map(([g, label]) => {
+    const items = c.scenarios.filter((s) => (s.group || "wallet") === g);
+    return items.length ? `<div class="lbl" style="margin-top:14px">${esc(label)}</div>` + items.map(btn).join("") : "";
+  }).join("");
+  document.querySelectorAll(".atk").forEach((b) => b.onclick = async () => {
+    const [code, r] = await post("/attack", { scenario: b.dataset.id });
+    if (code !== 202) line(`<span class="s5">✖ ${esc(r.detail)}</span>`); else { running = b.dataset.id; mark(); }
+  });
+  if (!c.target) line(`<span class="sy">! Chưa có mục tiêu. Bật hệ thống SecOps rồi bấm "Dò lại".</span>`);
+  else line(`<span class="t">$</span> target <span class="ip">${esc(c.target)}</span>`);
+}
+$("set").onclick = async () => { const [code, r] = await post("/target", { target: $("tgt").value }); line(code === 200 ? `<span class="t">$</span> target <span class="ip">${esc(r.target)}</span>` : `<span class="s5">✖ ${esc(r.detail)}</span>`); };
+$("disc").onclick = async () => { const [, r] = await post("/discover"); $("tgt").value = r.target || ""; if (r.target) line(`<span class="t">$</span> target <span class="ip">${esc(r.target)}</span>`); };
+$("reset").onclick = async () => { await post("/reset"); };
+$("clr").onclick = () => { term.innerHTML = ""; };
+const es = new EventSource("/events");
+es.onmessage = (m) => {
+  const e = JSON.parse(m.data);
+  if (e.kind === "start") { line(`<div class="hd">▶ ${esc(e.name)}  [MITRE ${esc(e.tech)}]</div><div class="ds">  ${esc(e.desc)}</div>`); }
+  else if (e.kind === "req") {
+    n++; $("cnt").textContent = n + " request";
+    const sc = e.status >= 500 ? "s5" : e.status >= 400 ? "s4" : "s2";
+    const who = e.role === "nạn nhân" ? `<span class="vic">[nạn nhân ${esc(e.ip)}]</span>` : `<span class="ip">[${esc(e.ip)}]</span>`;
+    line(`<span class="t">${esc(e.t)}</span> ${who} <span class="m">${esc(String(e.method).padEnd(4))}</span> ${esc(e.path)} <span class="${sc}">${Number(e.status)}</span>${e.note ? ` <span class="n">· ${esc(e.note)}</span>` : ""}`);
+  }
+  else if (e.kind === "done") { line(`<span class="ok">✔ ${esc(e.text)}</span>`); running = ""; mark(); }
+  else if (e.kind === "err") { line(`<span class="s5">✖ ${esc(e.text)}</span>`); running = ""; mark(); }
+  else if (e.kind === "sys") { line(`<span class="sy">• ${esc(e.text)}</span>`); }
+};
+load();
+</script>
+</body>
+</html>

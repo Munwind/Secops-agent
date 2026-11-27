@@ -1,0 +1,26 @@
+title: Quyền sao chép thư mục bị dùng bởi tài khoản không phải DC (DCSync)
+id: a9752e2a-fa22-48bc-829d-344c4289d8cb
+status: experimental
+description: Event 4662 với AccessMask 0x100 và Properties chứa GUID DS-Replication-Get-Changes hoặc DS-Replication-Get-Changes-All, do tài khoản không phải tài khoản máy của DC thực hiện. Rule R-DCSYNC suy ra danh sách DC từ log; bản Sigma này cần điền danh sách tài khoản máy của DC vào filter_dc.
+author: SecOps Agents
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4662
+    AccessMask: '0x100'
+    Properties|contains:
+      - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+      - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+  filter_dc:
+    SubjectUserName:
+      - 'DC01$'
+      - 'DC02$'
+  condition: selection and not filter_dc
+falsepositives:
+  - Tài khoản đồng bộ danh tính đã được cấp quyền sao chép, chạy định kỳ từ cùng máy
+level: critical
+tags:
+  - attack.credential_access
+  - attack.t1003.006

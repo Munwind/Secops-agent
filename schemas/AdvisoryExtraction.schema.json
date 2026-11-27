@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "AffectedRange": {
+      "properties": {
+        "ecosystem": {
+          "default": "",
+          "title": "Ecosystem",
+          "type": "string"
+        },
+        "package": {
+          "title": "Package",
+          "type": "string"
+        },
+        "introduced": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Introduced"
+        },
+        "fixed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fixed"
+        },
+        "last_affected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Affected"
+        },
+        "versions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Versions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "package"
+      ],
+      "title": "AffectedRange",
+      "type": "object"
+    }
+  },
+  "description": "Threat Intel Agent: trích thông tin từ advisory văn bản tự do.",
+  "properties": {
+    "vendor": {
+      "default": "",
+      "title": "Vendor",
+      "type": "string"
+    },
+    "product": {
+      "default": "",
+      "title": "Product",
+      "type": "string"
+    },
+    "package": {
+      "default": "",
+      "title": "Package",
+      "type": "string"
+    },
+    "ecosystem": {
+      "default": "",
+      "title": "Ecosystem",
+      "type": "string"
+    },
+    "affected_ranges": {
+      "items": {
+        "$ref": "#/$defs/AffectedRange"
+      },
+      "title": "Affected Ranges",
+      "type": "array"
+    },
+    "fixed_versions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Fixed Versions",
+      "type": "array"
+    },
+    "exploit_conditions": {
+      "default": "",
+      "title": "Exploit Conditions",
+      "type": "string"
+    },
+    "summary_vi": {
+      "default": "",
+      "title": "Summary Vi",
+      "type": "string"
+    }
+  },
+  "title": "AdvisoryExtraction",
+  "type": "object"
+}

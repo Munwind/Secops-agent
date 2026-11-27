@@ -1,0 +1,10 @@
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+SQLAlchemy==2.0.58
+pydantic==2.14.4
+httpx==0.28.1
+APScheduler==3.11.3
+PyYAML==6.0.4
+langgraph==1.2.24
+python-multipart==0.0.32
+psycopg[binary]==3.3.9

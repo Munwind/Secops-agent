@@ -1,0 +1,1049 @@
+[
+  {
+    "id": "ATTACK-T1110",
+    "title": "MITRE ATT&CK T1110 Brute Force (dò mật khẩu)",
+    "summary": "Kẻ tấn công thử nhiều mật khẩu hoặc nhiều cặp thông tin đăng nhập để vào tài khoản khi chưa biết mật khẩu. Kỹ thuật con gồm đoán mật khẩu (T1110.001), bẻ mã băm (T1110.002), rải mật khẩu (T1110.003) và nhồi thông tin đăng nhập đã lộ (T1110.004). Biện pháp giảm thiểu MITRE liệt kê gồm chính sách sử dụng tài khoản như khóa hoặc giới hạn sau nhiều lần sai (M1036), xác thực đa yếu tố (M1032) và chính sách mật khẩu (M1027). Dấu hiệu trên log: nhiều lần đăng nhập thất bại từ một IP hoặc vào một tài khoản trong thời gian ngắn.",
+    "url": "https://attack.mitre.org/techniques/T1110/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1110",
+      "brute_force",
+      "R-BRUTE",
+      "brute force",
+      "dò mật khẩu",
+      "đăng nhập sai",
+      "login fail",
+      "password",
+      "mật khẩu",
+      "credential access"
+    ]
+  },
+  {
+    "id": "ATTACK-T1110.001",
+    "title": "MITRE ATT&CK T1110.001 Password Guessing (đoán mật khẩu)",
+    "summary": "Kẻ tấn công thử lần lượt nhiều mật khẩu phổ biến hoặc đoán được cho một hoặc vài tài khoản. Dễ gây khóa tài khoản nếu hệ thống có ngưỡng khóa; trên log thấy nhiều lần sai mật khẩu liên tiếp vào cùng tài khoản từ cùng nguồn.",
+    "url": "https://attack.mitre.org/techniques/T1110/001/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1110.001",
+      "brute_force",
+      "R-BRUTE",
+      "password guessing",
+      "đoán mật khẩu",
+      "dò mật khẩu",
+      "đăng nhập sai"
+    ]
+  },
+  {
+    "id": "ATTACK-T1110.003",
+    "title": "MITRE ATT&CK T1110.003 Password Spraying (rải mật khẩu)",
+    "summary": "Kẻ tấn công dùng một hoặc vài mật khẩu phổ biến thử trên nhiều tài khoản khác nhau, mỗi tài khoản ít lần, để tránh chạm ngưỡng khóa tài khoản. Trên log thấy một IP đăng nhập sai vào nhiều tài khoản khác nhau.",
+    "url": "https://attack.mitre.org/techniques/T1110/003/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1110.003",
+      "brute_force",
+      "R-BRUTE",
+      "password spraying",
+      "rải mật khẩu",
+      "nhiều tài khoản",
+      "dò mật khẩu",
+      "đăng nhập sai"
+    ]
+  },
+  {
+    "id": "ATTACK-T1110.004",
+    "title": "MITRE ATT&CK T1110.004 Credential Stuffing (nhồi thông tin đăng nhập)",
+    "summary": "Kẻ tấn công dùng các cặp tên đăng nhập và mật khẩu đã lộ từ vụ rò rỉ ở dịch vụ khác, dựa vào việc người dùng dùng lại mật khẩu. Thường đi kèm nhiều IP (proxy) để né giới hạn theo IP; trên log thấy một tài khoản bị đăng nhập sai từ nhiều IP, hoặc tỷ lệ thành công thấp trên rất nhiều tài khoản.",
+    "url": "https://attack.mitre.org/techniques/T1110/004/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1110.004",
+      "brute_force",
+      "R-BRUTE",
+      "credential stuffing",
+      "nhồi thông tin đăng nhập",
+      "mật khẩu lộ",
+      "dò phân tán",
+      "nhiều ip"
+    ]
+  },
+  {
+    "id": "ATTACK-T1078",
+    "title": "MITRE ATT&CK T1078 Valid Accounts (dùng tài khoản hợp lệ)",
+    "summary": "Kẻ tấn công dùng thông tin đăng nhập hợp lệ của một tài khoản có sẵn để truy cập, duy trì hiện diện hoặc né phòng thủ. Vì đăng nhập thành công, hành vi khó phân biệt với chủ tài khoản; cần đối chiếu thiết bị, IP, thời điểm và thao tác sau đăng nhập (ví dụ thêm người nhận mới rồi chuyển phần lớn số dư).",
+    "url": "https://attack.mitre.org/techniques/T1078/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1078",
+      "account_takeover",
+      "admin_abuse",
+      "R-ATO",
+      "R-ADMIN",
+      "valid accounts",
+      "chiếm tài khoản",
+      "thiết bị lạ",
+      "máy giả lập",
+      "account takeover"
+    ]
+  },
+  {
+    "id": "ATTACK-T1190",
+    "title": "MITRE ATT&CK T1190 Exploit Public-Facing Application (khai thác ứng dụng hướng Internet)",
+    "summary": "Kẻ tấn công khai thác điểm yếu (lỗi phần mềm, lỗi cấu hình) của ứng dụng hoặc dịch vụ mở ra Internet để vào hệ thống. Biện pháp giảm thiểu MITRE liệt kê gồm cập nhật phần mềm (M1051), bảo vệ chống khai thác như tường lửa ứng dụng web (M1050) và quét lỗ hổng định kỳ (M1016). Dấu hiệu trên log: request chứa payload khai thác như chuỗi JNDI, path traversal, SQL injection.",
+    "url": "https://attack.mitre.org/techniques/T1190/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1190",
+      "exploit_attempt",
+      "R-EXPLOIT",
+      "exploit",
+      "khai thác lỗ hổng",
+      "payload",
+      "log4shell",
+      "spring4shell",
+      "sql injection",
+      "path traversal",
+      "cve"
+    ]
+  },
+  {
+    "id": "ATTACK-T1213",
+    "title": "MITRE ATT&CK T1213 Data from Information Repositories (lấy dữ liệu từ kho thông tin)",
+    "summary": "Kẻ tấn công thu thập dữ liệu có giá trị từ các kho thông tin của tổ chức. Dự án dùng mã này cho hành vi dò mã giao dịch qua API (BOLA/IDOR) vì ATT&CK không có kỹ thuật riêng cho BOLA; đây là cách ánh xạ của dự án, xem thêm OWASP API1:2023.",
+    "url": "https://attack.mitre.org/techniques/T1213/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1213",
+      "idor_enumeration",
+      "R-ENUM",
+      "dò mã giao dịch",
+      "bola",
+      "idor",
+      "order_view",
+      "xem giao dịch"
+    ]
+  },
+  {
+    "id": "ATTACK-T1657",
+    "title": "MITRE ATT&CK T1657 Financial Theft (đánh cắp tài chính)",
+    "summary": "Kẻ tấn công lấy tiền hoặc tài sản tài chính của nạn nhân qua trộm cắp, lừa đảo hoặc tống tiền. Dự án gắn mã này cho giả mạo IPN để nhận hàng không trả tiền, tài khoản nhận tiền lừa đảo (money mule) và tác động tài chính sau khi chiếm tài khoản.",
+    "url": "https://attack.mitre.org/techniques/T1657/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1657",
+      "ipn_forgery",
+      "money_mule",
+      "account_takeover",
+      "R-IPN",
+      "R-MULE",
+      "financial theft",
+      "chuyển tiền",
+      "lừa đảo",
+      "ipn giả",
+      "tài khoản nhận tiền"
+    ]
+  },
+  {
+    "id": "ATTACK-T1550.004",
+    "title": "MITRE ATT&CK T1550.004 Web Session Cookie (dùng lại phiên web bị đánh cắp)",
+    "summary": "Kẻ tấn công dùng cookie hoặc token phiên đã bị đánh cắp để truy cập dịch vụ web mà không cần mật khẩu, vì phiên đã được xác thực trước đó (kể cả khi có xác thực đa yếu tố). Dấu hiệu: cùng một phiên được dùng từ IP hoặc thiết bị khác.",
+    "url": "https://attack.mitre.org/techniques/T1550/004/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1550.004",
+      "session_hijack",
+      "R-HIJACK",
+      "session",
+      "phiên",
+      "token",
+      "cookie",
+      "đánh cắp phiên",
+      "đổi ip"
+    ]
+  },
+  {
+    "id": "ATTACK-T1621",
+    "title": "MITRE ATT&CK T1621 Multi-Factor Authentication Request Generation (dội yêu cầu xác thực đa yếu tố)",
+    "summary": "Kẻ tấn công đã có mật khẩu gửi dồn dập yêu cầu xác thực đa yếu tố tới người dùng, mong người dùng chấp nhận nhầm. Dự án dùng mã này cho hành vi dội yêu cầu gửi OTP và dò mã OTP vào một tài khoản.",
+    "url": "https://attack.mitre.org/techniques/T1621/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1621",
+      "otp_abuse",
+      "R-OTP",
+      "otp",
+      "mfa",
+      "dội otp",
+      "sai otp",
+      "mfa bombing",
+      "xác thực đa yếu tố"
+    ]
+  },
+  {
+    "id": "ATTACK-T1499.003",
+    "title": "MITRE ATT&CK T1499.003 Application Exhaustion Flood (làm cạn tài nguyên ứng dụng)",
+    "summary": "Kẻ tấn công gửi nhiều request vào các tính năng tốn tài nguyên của ứng dụng để làm cạn tài nguyên và gây gián đoạn dịch vụ. Dự án dùng mã này cho một IP gọi API với tần suất bất thường; cần phân biệt với đối tác tích hợp hoặc mạng dùng chung IP.",
+    "url": "https://attack.mitre.org/techniques/T1499/003/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1499.003",
+      "api_abuse",
+      "R-RATE",
+      "rate",
+      "tần suất",
+      "flood",
+      "dos",
+      "từ chối dịch vụ",
+      "cào dữ liệu"
+    ]
+  },
+  {
+    "id": "ATTACK-M1036",
+    "title": "MITRE ATT&CK M1036 Account Use Policies (chính sách sử dụng tài khoản)",
+    "summary": "Biện pháp giảm thiểu: cấu hình cách dùng tài khoản như khóa tạm hoặc giới hạn số lần đăng nhập sai, giới hạn thời điểm đăng nhập. Trong dự án tương ứng với biện pháp siết đăng nhập theo IP, cần trưởng nhóm duyệt.",
+    "url": "https://attack.mitre.org/mitigations/M1036/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "M1036",
+      "mitigation",
+      "giảm thiểu",
+      "siết đăng nhập",
+      "login throttle",
+      "khóa tài khoản",
+      "brute_force"
+    ]
+  },
+  {
+    "id": "ATTACK-M1032",
+    "title": "MITRE ATT&CK M1032 Multi-factor Authentication (xác thực đa yếu tố)",
+    "summary": "Biện pháp giảm thiểu: yêu cầu thêm yếu tố xác thực ngoài mật khẩu, làm giảm giá trị của mật khẩu bị lộ hoặc bị dò. Lưu ý xác thực đa yếu tố có thể bị lạm dụng (xem T1621) nên vẫn cần giám sát.",
+    "url": "https://attack.mitre.org/mitigations/M1032/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "M1032",
+      "mitigation",
+      "giảm thiểu",
+      "mfa",
+      "otp",
+      "xác thực đa yếu tố",
+      "brute_force",
+      "account_takeover"
+    ]
+  },
+  {
+    "id": "ATTACK-M1050",
+    "title": "MITRE ATT&CK M1050 Exploit Protection (bảo vệ chống khai thác)",
+    "summary": "Biện pháp giảm thiểu: dùng công cụ phát hiện và chặn hành vi khai thác, ví dụ tường lửa ứng dụng web chặn payload đã biết. Trong dự án tương ứng với vá ảo theo CVE tại lớp API trong lúc chờ vá thật, cần trưởng nhóm duyệt.",
+    "url": "https://attack.mitre.org/mitigations/M1050/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "M1050",
+      "mitigation",
+      "giảm thiểu",
+      "vá ảo",
+      "virtual patch",
+      "waf",
+      "exploit_attempt"
+    ]
+  },
+  {
+    "id": "ATTACK-M1018",
+    "title": "MITRE ATT&CK M1018 User Account Management (quản lý tài khoản người dùng)",
+    "summary": "Biện pháp giảm thiểu: quản lý việc tạo, sửa, dùng và quyền của tài khoản. Dự án dẫn mã này cho thời gian chờ với người thụ hưởng mới, hạn chế rút tiền nhanh sau khi chiếm tài khoản.",
+    "url": "https://attack.mitre.org/mitigations/M1018/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "M1018",
+      "mitigation",
+      "giảm thiểu",
+      "người thụ hưởng",
+      "beneficiary cooldown",
+      "account_takeover"
+    ]
+  },
+  {
+    "id": "OWASP-API1-2023",
+    "title": "OWASP API Security Top 10 2023: API1 Broken Object Level Authorization (BOLA)",
+    "summary": "API trả hoặc sửa đối tượng (ví dụ giao dịch, đơn hàng) theo mã do client gửi mà không kiểm người gọi có quyền với đúng đối tượng đó. Kẻ tấn công đổi mã trong request để xem dữ liệu người khác. Cách phòng: kiểm quyền theo từng đối tượng ở mọi endpoint nhận mã đối tượng, dùng mã khó đoán.",
+    "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+    "source": "OWASP API Security Top 10 2023",
+    "tags": [
+      "API1:2023",
+      "owasp",
+      "bola",
+      "idor",
+      "idor_enumeration",
+      "R-ENUM",
+      "dò mã giao dịch",
+      "phân quyền đối tượng"
+    ]
+  },
+  {
+    "id": "OWASP-API2-2023",
+    "title": "OWASP API Security Top 10 2023: API2 Broken Authentication",
+    "summary": "Cơ chế xác thực của API có lỗi, ví dụ không giới hạn số lần thử đăng nhập, cho phép nhồi thông tin đăng nhập, xử lý token yếu. Cách phòng: giới hạn và khóa tạm khi thử sai nhiều, xác thực đa yếu tố, kiểm token chặt chẽ.",
+    "url": "https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/",
+    "source": "OWASP API Security Top 10 2023",
+    "tags": [
+      "API2:2023",
+      "owasp",
+      "broken authentication",
+      "xác thực",
+      "brute_force",
+      "R-BRUTE",
+      "credential stuffing",
+      "session_hijack",
+      "otp_abuse",
+      "dò mật khẩu"
+    ]
+  },
+  {
+    "id": "OWASP-API4-2023",
+    "title": "OWASP API Security Top 10 2023: API4 Unrestricted Resource Consumption",
+    "summary": "API không giới hạn tài nguyên mỗi client được dùng (số request, kích thước, chi phí gửi SMS hay OTP), dẫn tới gián đoạn dịch vụ hoặc tăng chi phí. Cách phòng: giới hạn tần suất theo client và theo thao tác, đặt hạn mức cho thao tác tốn kém.",
+    "url": "https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+    "source": "OWASP API Security Top 10 2023",
+    "tags": [
+      "API4:2023",
+      "owasp",
+      "rate limit",
+      "tần suất",
+      "api_abuse",
+      "R-RATE",
+      "otp_abuse",
+      "dội otp"
+    ]
+  },
+  {
+    "id": "OWASP-API5-2023",
+    "title": "OWASP API Security Top 10 2023: API5 Broken Function Level Authorization",
+    "summary": "API không kiểm đúng quyền theo chức năng, cho phép người dùng thường gọi chức năng quản trị. Cách phòng: từ chối mặc định, kiểm vai trò ở mọi endpoint quản trị.",
+    "url": "https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/",
+    "source": "OWASP API Security Top 10 2023",
+    "tags": [
+      "API5:2023",
+      "owasp",
+      "bfla",
+      "admin",
+      "quản trị",
+      "admin_abuse",
+      "R-ADMIN",
+      "phân quyền chức năng"
+    ]
+  },
+  {
+    "id": "OWASP-API6-2023",
+    "title": "OWASP API Security Top 10 2023: API6 Unrestricted Access to Sensitive Business Flows",
+    "summary": "API để lộ luồng nghiệp vụ nhạy cảm (ví dụ chuyển tiền, thêm người nhận, mua hàng) mà không hạn chế việc bị dùng tự động hoặc dùng sai mục đích. Cách phòng: xác định luồng nhạy cảm, thêm kiểm soát theo nghiệp vụ như thời gian chờ, hạn mức, nhận diện thiết bị.",
+    "url": "https://owasp.org/API-Security/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/",
+    "source": "OWASP API Security Top 10 2023",
+    "tags": [
+      "API6:2023",
+      "owasp",
+      "business flow",
+      "luồng nghiệp vụ",
+      "chuyển tiền",
+      "account_takeover",
+      "money_mule",
+      "người thụ hưởng"
+    ]
+  },
+  {
+    "id": "OWASP-API7-2023",
+    "title": "OWASP API Security Top 10 2023: API7 Server Side Request Forgery",
+    "summary": "API tải tài nguyên từ địa chỉ do client cung cấp mà không kiểm, cho phép kẻ tấn công khiến máy chủ gọi tới địa chỉ nội bộ hoặc dịch vụ metadata. Cách phòng: danh sách địa chỉ cho phép, chặn lược đồ URL không cần thiết.",
+    "url": "https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/",
+    "source": "OWASP API Security Top 10 2023",
+    "tags": [
+      "API7:2023",
+      "owasp",
+      "ssrf",
+      "exploit_attempt",
+      "R-EXPLOIT",
+      "metadata"
+    ]
+  },
+  {
+    "id": "OWASP-API8-2023",
+    "title": "OWASP API Security Top 10 2023: API8 Security Misconfiguration",
+    "summary": "Cấu hình bảo mật sai hoặc thiếu ở API và hạ tầng (thành phần chưa vá, bật tính năng thừa, thông báo lỗi lộ thông tin). Cách phòng: quy trình cấu hình chuẩn, rà soát và vá định kỳ.",
+    "url": "https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/",
+    "source": "OWASP API Security Top 10 2023",
+    "tags": [
+      "API8:2023",
+      "owasp",
+      "misconfiguration",
+      "cấu hình",
+      "chưa vá",
+      "exploit_attempt",
+      "lỗ hổng"
+    ]
+  },
+  {
+    "id": "OWASP-API10-2023",
+    "title": "OWASP API Security Top 10 2023: API10 Unsafe Consumption of APIs",
+    "summary": "Ứng dụng tin dữ liệu nhận từ API của bên thứ ba hơn dữ liệu người dùng và kiểm tra lỏng hơn. Dự án dẫn mục này cho thông báo thanh toán (IPN): merchant phải kiểm chữ ký và số tiền của mọi IPN trước khi giao hàng.",
+    "url": "https://owasp.org/API-Security/editions/2023/en/0xaa-unsafe-consumption-of-apis/",
+    "source": "OWASP API Security Top 10 2023",
+    "tags": [
+      "API10:2023",
+      "owasp",
+      "ipn",
+      "ipn_forgery",
+      "R-IPN",
+      "chữ ký",
+      "bên thứ ba",
+      "cổng thanh toán"
+    ]
+  },
+  {
+    "id": "OWASP-CS-CREDSTUFF",
+    "title": "OWASP Cheat Sheet: Credential Stuffing Prevention",
+    "summary": "Tài liệu hướng dẫn phòng chống nhồi thông tin đăng nhập và rải mật khẩu: xác thực đa yếu tố, kiểm mật khẩu đã lộ, giới hạn và làm chậm theo nhiều chiều (IP, tài khoản, thiết bị), nhận diện thiết bị và thông báo cho người dùng khi có đăng nhập lạ.",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html",
+    "source": "OWASP Cheat Sheet Series",
+    "tags": [
+      "owasp",
+      "credential stuffing",
+      "password spraying",
+      "brute_force",
+      "R-BRUTE",
+      "dò mật khẩu",
+      "mfa",
+      "rate limit"
+    ]
+  },
+  {
+    "id": "NIST-800-61R2-PREP",
+    "title": "NIST SP 800-61 Rev. 2: giai đoạn Chuẩn bị",
+    "summary": "Giai đoạn đầu trong vòng đời xử lý sự cố của SP 800-61 Rev. 2: chuẩn bị năng lực ứng phó (con người, công cụ, kênh liên lạc, quy trình) và giảm số sự cố bằng các biện pháp phòng ngừa.",
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final",
+    "source": "NIST SP 800-61 Rev. 2",
+    "tags": [
+      "nist",
+      "800-61",
+      "preparation",
+      "chuẩn bị",
+      "quy trình",
+      "incident response"
+    ]
+  },
+  {
+    "id": "NIST-800-61R2-DETECT",
+    "title": "NIST SP 800-61 Rev. 2: giai đoạn Phát hiện và Phân tích",
+    "summary": "Xác định sự cố có thật hay không từ các dấu hiệu, phân tích phạm vi và mức độ, ưu tiên xử lý theo tác động, ghi lại bằng chứng và thông báo đúng người. Tài liệu nhấn mạnh nhiều dấu hiệu là báo nhầm nên cần đối chiếu và ghi chép.",
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final",
+    "source": "NIST SP 800-61 Rev. 2",
+    "tags": [
+      "nist",
+      "800-61",
+      "detection",
+      "analysis",
+      "phát hiện",
+      "phân tích",
+      "xác minh",
+      "báo nhầm",
+      "ưu tiên",
+      "điều tra"
+    ]
+  },
+  {
+    "id": "NIST-800-61R2-CONTAIN",
+    "title": "NIST SP 800-61 Rev. 2: giai đoạn Ngăn chặn, Loại bỏ và Khôi phục",
+    "summary": "Chọn chiến lược ngăn chặn phù hợp (ví dụ chặn IP, vô hiệu phiên, khóa tạm tài khoản) có cân nhắc tác động tới dịch vụ, thu thập và giữ bằng chứng, loại bỏ nguyên nhân rồi khôi phục hoạt động bình thường.",
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final",
+    "source": "NIST SP 800-61 Rev. 2",
+    "tags": [
+      "nist",
+      "800-61",
+      "containment",
+      "eradication",
+      "recovery",
+      "ngăn chặn",
+      "khôi phục",
+      "chặn ip",
+      "khóa tài khoản",
+      "hành động"
+    ]
+  },
+  {
+    "id": "NIST-800-61R2-POST",
+    "title": "NIST SP 800-61 Rev. 2: giai đoạn Hoạt động sau sự cố",
+    "summary": "Rút kinh nghiệm sau sự cố: họp đánh giá, cập nhật quy trình và luật phát hiện, lưu giữ bằng chứng theo chính sách.",
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final",
+    "source": "NIST SP 800-61 Rev. 2",
+    "tags": [
+      "nist",
+      "800-61",
+      "post-incident",
+      "lessons learned",
+      "rút kinh nghiệm",
+      "báo cáo",
+      "cập nhật rule"
+    ]
+  },
+  {
+    "id": "NIST-800-61R3",
+    "title": "NIST SP 800-61 Rev. 3: khuyến nghị ứng phó sự cố theo NIST CSF 2.0",
+    "summary": "Bản sửa đổi thứ ba của SP 800-61, thay thế Rev. 2, sắp xếp các khuyến nghị ứng phó sự cố theo các chức năng của NIST Cybersecurity Framework 2.0 thay vì vòng đời bốn giai đoạn. Dự án vẫn dùng bốn giai đoạn của Rev. 2 để mô tả quy trình vì dễ đối chiếu với thao tác trên dashboard.",
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "source": "NIST SP 800-61 Rev. 3",
+    "tags": [
+      "nist",
+      "800-61",
+      "csf 2.0",
+      "incident response",
+      "ứng phó sự cố"
+    ]
+  },
+  {
+    "id": "CISA-KEV",
+    "title": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+    "summary": "Danh mục do CISA duy trì gồm các lỗ hổng đã có bằng chứng bị khai thác trong thực tế. Chỉ thị BOD 22-01 yêu cầu các cơ quan dân sự liên bang Mỹ khắc phục lỗ hổng trong danh mục theo hạn; tổ chức khác có thể dùng danh mục để ưu tiên vá. Lỗ hổng có trong KEV trên tài sản hướng Internet nên được xử lý trước.",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "source": "CISA",
+    "tags": [
+      "kev",
+      "cisa",
+      "known exploited",
+      "đã bị khai thác",
+      "ưu tiên vá",
+      "cve",
+      "lỗ hổng",
+      "exploit_attempt"
+    ]
+  },
+  {
+    "id": "CISA-BOD-22-01",
+    "title": "CISA Binding Operational Directive 22-01",
+    "summary": "Chỉ thị của CISA về giảm rủi ro từ các lỗ hổng đã bị khai thác: lập danh mục KEV và đặt hạn khắc phục cho các cơ quan dân sự liên bang Mỹ. Dự án chỉ tham khảo cách ưu tiên, không áp dụng hạn của chỉ thị.",
+    "url": "https://www.cisa.gov/news-events/directives/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities",
+    "source": "CISA",
+    "tags": [
+      "bod 22-01",
+      "cisa",
+      "kev",
+      "hạn vá",
+      "lỗ hổng"
+    ]
+  },
+  {
+    "id": "NVD-CVE-2021-44228",
+    "title": "CVE-2021-44228 (Log4Shell) trong Apache Log4j 2",
+    "summary": "Lỗ hổng trong tính năng JNDI lookup của Apache Log4j 2: chuỗi do kẻ tấn công kiểm soát được ghi vào log có thể khiến máy chủ tải và chạy mã từ xa. Payload thường có dạng ${jndi:...} trong đường dẫn, header hoặc User-Agent. Cách xử lý: nâng Log4j lên bản đã vá theo khuyến cáo của Apache.",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+    "source": "NVD",
+    "tags": [
+      "CVE-2021-44228",
+      "log4shell",
+      "log4j",
+      "jndi",
+      "exploit_attempt",
+      "R-EXPLOIT",
+      "T1190"
+    ]
+  },
+  {
+    "id": "NVD-CVE-2022-22965",
+    "title": "CVE-2022-22965 (Spring4Shell) trong Spring Framework",
+    "summary": "Lỗ hổng ràng buộc dữ liệu (data binding) trong Spring Framework có thể dẫn tới chạy mã từ xa ở một số cấu hình chạy trên JDK 9 trở lên. Payload thường chứa class.module.classLoader trong tham số request. Cách xử lý: nâng Spring Framework lên bản đã vá theo khuyến cáo của Spring.",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-22965",
+    "source": "NVD",
+    "tags": [
+      "CVE-2022-22965",
+      "spring4shell",
+      "spring",
+      "classloader",
+      "exploit_attempt",
+      "R-EXPLOIT",
+      "T1190"
+    ]
+  },
+  {
+    "id": "PB-BRUTE",
+    "title": "Playbook dự án: dò mật khẩu (R-BRUTE)",
+    "summary": "Là tấn công khi nhắm nhiều tài khoản (từ 3 tài khoản), sai rất nhiều lần (từ 10 lần), dò chậm trong 1 giờ hoặc dò phân tán từ nhiều IP. Một tài khoản, thiết bị quen, sai vài lần rồi đăng nhập được thì là người dùng quên mật khẩu. Hành động cho phép: chặn IP và bật siết đăng nhập theo IP; không khóa tài khoản nạn nhân vì kẻ tấn công chưa vào được và khóa hàng loạt sẽ chặn khách thật. Cần kiểm: log đăng nhập sai theo IP, lịch sử IP ở sự cố khác, siết đăng nhập đã bật chưa.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "brute_force",
+      "R-BRUTE",
+      "dò mật khẩu",
+      "chặn ip",
+      "siết đăng nhập",
+      "quên mật khẩu"
+    ]
+  },
+  {
+    "id": "PB-ATO",
+    "title": "Playbook dự án: chiếm tài khoản (R-ATO)",
+    "summary": "Là tấn công khi đăng nhập từ máy giả lập hoặc máy đã root, hoặc chuyển từ 50% số dư trở lên ngay sau khi đăng nhập thiết bị mới. Điện thoại thật, cùng mạng quen, chuyển dưới 20% số dư thường là người dùng đổi máy. OTP hợp lệ không chứng minh an toàn. Hành động cho phép: khóa tạm tài khoản, cảnh báo người dùng, chặn IP, vô hiệu phiên, bật thời gian chờ với người thụ hưởng mới. Cần kiểm: log đăng nhập và chuyển tiền của tài khoản, trạng thái tài khoản, IP đã xuất hiện ở sự cố khác chưa.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "account_takeover",
+      "R-ATO",
+      "chiếm tài khoản",
+      "máy giả lập",
+      "khóa tài khoản",
+      "đổi máy",
+      "người thụ hưởng"
+    ]
+  },
+  {
+    "id": "PB-IPN",
+    "title": "Playbook dự án: giả mạo IPN (R-IPN)",
+    "summary": "Là tấn công khi có IPN sai chữ ký hoặc lệch số tiền. Nếu mọi IPN gửi lại đều đúng chữ ký và số tiền thì là cổng thanh toán gửi lại theo cơ chế retry. Hành động cho phép: chặn IP gửi IPN giả, báo merchant không giao hàng cho đơn có IPN giả. Cần kiểm: log IPN theo merchant và IP, đơn hàng liên quan.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "ipn_forgery",
+      "R-IPN",
+      "ipn",
+      "chữ ký",
+      "merchant",
+      "retry"
+    ]
+  },
+  {
+    "id": "PB-ENUM",
+    "title": "Playbook dự án: dò mã giao dịch (R-ENUM)",
+    "summary": "Là tấn công khi duyệt nhiều mã giao dịch liên tiếp và phần lớn bị từ chối, hoặc xem từ 25 mã khác nhau trong thời gian ngắn. Hành động cho phép: vô hiệu phiên, chặn IP, khóa tạm tài khoản đang dò. Cần kiểm: log xem giao dịch theo tài khoản, tỷ lệ bị từ chối.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "idor_enumeration",
+      "R-ENUM",
+      "dò mã giao dịch",
+      "bola",
+      "vô hiệu phiên"
+    ]
+  },
+  {
+    "id": "PB-EXPLOIT",
+    "title": "Playbook dự án: dò khai thác lỗ hổng (R-EXPLOIT)",
+    "summary": "Request chứa payload khai thác là tấn công; dò khai thác không có nghĩa là đã khai thác thành công. Đối chiếu CVE trong payload với lỗ hổng đang tồn tại trên tài sản của workspace. Hành động cho phép: chặn IP và bật vá ảo cho CVE tài sản còn dính, trong lúc chờ vá thật. Cần kiểm: log theo IP, lỗ hổng liên quan, vá ảo đã bật chưa.",
+    "url": "docs/sop-vulnerability-and-rules.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "exploit_attempt",
+      "R-EXPLOIT",
+      "vá ảo",
+      "cve",
+      "chặn ip",
+      "lỗ hổng"
+    ]
+  },
+  {
+    "id": "PB-MULE",
+    "title": "Playbook dự án: tài khoản nhận tiền đáng ngờ (R-MULE)",
+    "summary": "Nhiều người khác nhau vừa thêm cùng một người nhận rồi chuyển tiền là dấu hiệu tài khoản nhận tiền lừa đảo. Người nhận đã được lưu từ trước, số tiền nhỏ và đều nhau, rải trong vài giờ thường là quỹ chung hoặc khoản thu định kỳ. Từ 3 người gửi trở lên thì không tự động loại. Hành động cho phép: tạm chặn nhận tiền vào tài khoản đó, cảnh báo người gửi.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "money_mule",
+      "R-MULE",
+      "tài khoản nhận",
+      "lừa đảo",
+      "chặn nhận tiền",
+      "quỹ chung"
+    ]
+  },
+  {
+    "id": "PB-HIJACK",
+    "title": "Playbook dự án: phiên đăng nhập bị đánh cắp (R-HIJACK)",
+    "summary": "Cùng một phiên dùng từ IP khác và đổi cả thiết bị, hoặc có thao tác tiền từ IP mới, là dấu hiệu phiên bị đánh cắp. Cùng thiết bị, chỉ đổi mạng, không thao tác tiền thường là đổi wifi sang 4G, nhưng loại tín hiệu này không được tự động loại. Hành động cho phép: vô hiệu phiên, chặn IP, cảnh báo người dùng, khóa tạm tài khoản.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "session_hijack",
+      "R-HIJACK",
+      "phiên",
+      "token",
+      "đổi mạng",
+      "vô hiệu phiên"
+    ]
+  },
+  {
+    "id": "PB-OTP",
+    "title": "Playbook dự án: dò hoặc dội mã OTP (R-OTP)",
+    "summary": "Nhập sai OTP nhiều lần hoặc yêu cầu gửi OTP dồn dập vào một tài khoản là dò mã hoặc dội OTP. Một hai lần nhập sai rồi đúng là người dùng gõ nhầm. Hành động cho phép: vô hiệu phiên, nhắc chủ tài khoản không cung cấp OTP, chặn IP, khóa tạm tài khoản.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "otp_abuse",
+      "R-OTP",
+      "otp",
+      "dội otp",
+      "sai otp"
+    ]
+  },
+  {
+    "id": "PB-RATE",
+    "title": "Playbook dự án: lạm dụng tần suất API (R-RATE)",
+    "summary": "Một IP gọi API rất dày, lặp một endpoint và nhiều lần bị từ chối là cào dữ liệu hoặc làm cạn tài nguyên. Nhiều tài khoản khác nhau, phần lớn thành công có thể là mạng công ty dùng chung IP hoặc đối tác tích hợp. Hành động cho phép: chặn IP.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "api_abuse",
+      "R-RATE",
+      "tần suất",
+      "cào dữ liệu",
+      "chặn ip",
+      "mạng dùng chung"
+    ]
+  },
+  {
+    "id": "PB-ADMIN",
+    "title": "Playbook dự án: truy cập bất thường trang quản trị (R-ADMIN)",
+    "summary": "Tài khoản thường gọi trang quản trị và bị từ chối nhiều lần là dò quyền. Quản trị viên truy cập dồn dập ngoài giờ làm việc cần đối chiếu ca trực. Hành động cho phép: vô hiệu phiên, chặn IP, khóa tạm tài khoản.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "admin_abuse",
+      "R-ADMIN",
+      "quản trị",
+      "admin",
+      "dò quyền",
+      "ngoài giờ"
+    ]
+  },
+  {
+    "id": "PB-NEEDS-VALIDATION",
+    "title": "Playbook dự án: sự cố cần xác minh",
+    "summary": "Khi tác tử phân tích và tác tử phản biện không thống nhất, hoặc log chứa chuỗi giống câu lệnh nhắm vào mô hình ngôn ngữ, hệ thống giữ cảnh báo nhưng không chấm mức độ và không đề xuất hành động. Chuyên viên trả lời câu hỏi cần xác minh (qua kênh chăm sóc khách hàng nếu cần) rồi xác nhận hoặc loại báo nhầm có ghi lý do.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "needs_validation",
+      "cần xác minh",
+      "phản biện",
+      "báo nhầm",
+      "prompt injection",
+      "chuyên viên"
+    ]
+  },
+  {
+    "id": "PB-APPROVAL",
+    "title": "Playbook dự án: duyệt hành động hai bước",
+    "summary": "Tác tử chỉ đề xuất, không tự thực thi. Chuyên viên giám sát xác minh rồi chuyển trưởng nhóm; chỉ trưởng nhóm ATTT được duyệt hoặc từ chối, mọi quyết định ghi vào nhật ký kiểm toán. Trợ lý điều tra và Supervisor điều tra chỉ đọc dữ liệu, không duyệt hay thực thi hành động.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "duyệt",
+      "phê duyệt",
+      "approve",
+      "trưởng nhóm",
+      "nhật ký kiểm toán",
+      "hành động",
+      "chặn",
+      "khóa"
+    ]
+  },
+  {
+    "id": "ATTACK-T1558.003",
+    "title": "MITRE ATT&CK T1558.003 Kerberoasting (xin vé dịch vụ để bẻ mật khẩu tài khoản dịch vụ)",
+    "summary": "Kẻ tấn công đã có một tài khoản hợp lệ trong miền xin vé dịch vụ Kerberos (TGS) cho các tài khoản có SPN. Một phần vé được mã hóa bằng khóa suy ra từ mật khẩu của tài khoản dịch vụ, nên có thể mang ra ngoài và bẻ ngoại tuyến; vé RC4 dễ bẻ hơn AES. Dấu hiệu trên log: một tài khoản xin nhiều event 4769 tới nhiều tài khoản dịch vụ khác nhau trong thời gian ngắn, kiểu mã hóa vé 0x17 (RC4). Biện pháp MITRE liệt kê: mật khẩu dài và phức tạp cho tài khoản dịch vụ (M1027), mã hóa AES cho Kerberos (M1041), quản lý tài khoản đặc quyền, hạn chế tài khoản dịch vụ có đặc quyền (M1026).",
+    "url": "https://attack.mitre.org/techniques/T1558/003/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1558.003",
+      "T1558",
+      "kerberoasting",
+      "R-KERBEROAST",
+      "kerberos",
+      "vé dịch vụ",
+      "TGS",
+      "4769",
+      "RC4",
+      "SPN",
+      "tài khoản dịch vụ",
+      "credential access"
+    ]
+  },
+  {
+    "id": "ATTACK-T1558.001",
+    "title": "MITRE ATT&CK T1558.001 Golden Ticket (vé TGT tự tạo)",
+    "summary": "Kẻ tấn công có mã băm của tài khoản krbtgt (thường lấy bằng DCSync) tự tạo vé TGT cho bất kỳ tài khoản nào, kể cả quản trị miền, với thời hạn tùy ý. DC chấp nhận vé vì nó được ký bằng khóa krbtgt hợp lệ, và không có event 4768 tương ứng vì DC không hề cấp vé đó. Dấu hiệu: vé có thời hạn vượt chính sách của miền, vé mã hóa kiểu khác với phần còn lại của miền, vé dịch vụ xin bằng TGT chưa từng được cấp. Biện pháp MITRE liệt kê: cấu hình Active Directory, đổi khóa krbtgt định kỳ và sau sự cố (M1015), quản lý tài khoản đặc quyền (M1026).",
+    "url": "https://attack.mitre.org/techniques/T1558/001/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1558.001",
+      "T1558",
+      "golden ticket",
+      "ticket_forgery",
+      "R-TICKET",
+      "vé giả",
+      "TGT",
+      "krbtgt",
+      "thời hạn vé",
+      "kerberos"
+    ]
+  },
+  {
+    "id": "ATTACK-T1550.003",
+    "title": "MITRE ATT&CK T1550.003 Pass the Ticket (dùng lại vé Kerberos bị đánh cắp)",
+    "summary": "Kẻ tấn công lấy vé Kerberos thật (TGT hoặc vé dịch vụ) khỏi bộ nhớ của một máy rồi dùng vé đó từ máy khác để truy cập tài nguyên mà không cần mật khẩu. Vé thật nên thời hạn và kiểu mã hóa bình thường; dấu hiệu là vé được dùng từ máy hoặc IP khác với máy được cấp. Hệ thống hiện chưa có rule riêng cho kỹ thuật này (R-TICKET chỉ bắt vé có thời hạn bất thường). Biện pháp MITRE liệt kê: cấu hình Active Directory (M1015), quản lý tài khoản người dùng (M1018), quản lý tài khoản đặc quyền (M1026), chính sách mật khẩu (M1027).",
+    "url": "https://attack.mitre.org/techniques/T1550/003/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1550.003",
+      "T1550",
+      "pass the ticket",
+      "vé bị đánh cắp",
+      "kerberos",
+      "lateral movement",
+      "dùng lại vé"
+    ]
+  },
+  {
+    "id": "ATTACK-T1003.006",
+    "title": "MITRE ATT&CK T1003.006 DCSync (giả làm DC để kéo mã băm mật khẩu)",
+    "summary": "Kẻ tấn công dùng một tài khoản có quyền sao chép thư mục (DS-Replication-Get-Changes và DS-Replication-Get-Changes-All) để yêu cầu DC gửi dữ liệu như khi hai DC đồng bộ với nhau, qua đó lấy mã băm mật khẩu của mọi tài khoản, kể cả krbtgt. Dấu hiệu trên log: event 4662 với quyền sao chép do một tài khoản hoặc máy không phải DC thực hiện. Ngoại lệ hợp lệ hiếm gặp là tài khoản đồng bộ danh tính đã được cấp quyền. Biện pháp MITRE liệt kê: cấu hình Active Directory, rà soát ai có quyền sao chép (M1015), quản lý tài khoản đặc quyền (M1026), chính sách mật khẩu (M1027).",
+    "url": "https://attack.mitre.org/techniques/T1003/006/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1003.006",
+      "T1003",
+      "dcsync",
+      "R-DCSYNC",
+      "sao chép thư mục",
+      "replication",
+      "4662",
+      "mã băm",
+      "krbtgt",
+      "domain controller",
+      "DC"
+    ]
+  },
+  {
+    "id": "ATTACK-T1486",
+    "title": "MITRE ATT&CK T1486 Data Encrypted for Impact (mã hóa dữ liệu đòi tiền)",
+    "summary": "Kẻ tấn công mã hóa dữ liệu trên máy chủ hoặc máy trạm để làm gián đoạn hoạt động và đòi tiền chuộc; thường đổi tên tệp sang phần mở rộng lạ và để lại thư hướng dẫn trả tiền trong nhiều thư mục. Dấu hiệu trên telemetry EDR: một tiến trình ghi hoặc đổi tên hàng trăm tệp trong vài phút, phần mở rộng mới không thuộc loại thường gặp. Biện pháp MITRE liệt kê: chặn hành vi trên máy trạm và máy chủ (M1040), sao lưu dữ liệu tách khỏi hệ thống chính (M1053).",
+    "url": "https://attack.mitre.org/techniques/T1486/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1486",
+      "ransomware",
+      "R-RANSOM",
+      "mã hóa dữ liệu",
+      "đòi tiền chuộc",
+      "đổi tên tệp",
+      "EDR",
+      "impact"
+    ]
+  },
+  {
+    "id": "ATTACK-T1490",
+    "title": "MITRE ATT&CK T1490 Inhibit System Recovery (xóa bản sao bóng, tắt khôi phục)",
+    "summary": "Trước hoặc trong khi mã hóa dữ liệu, kẻ tấn công xóa bản sao bóng (vssadmin delete shadows, wmic shadowcopy delete), xóa danh mục sao lưu (wbadmin delete catalog) hoặc tắt chế độ khôi phục (bcdedit recoveryenabled no) để nạn nhân không tự khôi phục được. Phần mềm sao lưu hợp lệ đôi khi cũng xóa bản sao bóng cũ theo chính sách lưu giữ, nên cần xem tiến trình cha và phạm vi lệnh. Biện pháp MITRE liệt kê: sao lưu dữ liệu (M1053), cấu hình hệ điều hành (M1028), quản lý tài khoản người dùng (M1018), ngăn chạy chương trình không được phép (M1038 Execution Prevention).",
+    "url": "https://attack.mitre.org/techniques/T1490/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "T1490",
+      "ransomware",
+      "R-RANSOM",
+      "bản sao bóng",
+      "vssadmin",
+      "shadow copy",
+      "bcdedit",
+      "wbadmin",
+      "khôi phục"
+    ]
+  },
+  {
+    "id": "ATTACK-M1027",
+    "title": "MITRE ATT&CK M1027 Password Policies (chính sách mật khẩu)",
+    "summary": "Biện pháp giảm thiểu: đặt chính sách mật khẩu đủ dài và phức tạp, đổi mật khẩu khi có dấu hiệu lộ. Với Kerberoasting, mật khẩu dài và ngẫu nhiên cho tài khoản dịch vụ làm việc bẻ vé ngoại tuyến gần như không khả thi. Trong dự án tương ứng với hành động đặt lại mật khẩu tài khoản AD trên miền mẫu, cần trưởng nhóm duyệt.",
+    "url": "https://attack.mitre.org/mitigations/M1027/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "M1027",
+      "mitigation",
+      "giảm thiểu",
+      "mật khẩu",
+      "password policy",
+      "đặt lại mật khẩu",
+      "kerberoasting",
+      "tài khoản dịch vụ"
+    ]
+  },
+  {
+    "id": "ATTACK-M1041",
+    "title": "MITRE ATT&CK M1041 Encrypt Sensitive Information (mã hóa thông tin nhạy cảm)",
+    "summary": "Biện pháp giảm thiểu: bật mã hóa mạnh cho dữ liệu và giao thức. Với Kerberos, chỉ cho phép AES cho tài khoản dịch vụ để vé không còn ở dạng RC4 dễ bẻ; cần kiểm tra ứng dụng cũ trước khi tắt RC4.",
+    "url": "https://attack.mitre.org/mitigations/M1041/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "M1041",
+      "mitigation",
+      "giảm thiểu",
+      "AES",
+      "RC4",
+      "mã hóa",
+      "kerberos",
+      "kerberoasting"
+    ]
+  },
+  {
+    "id": "ATTACK-M1026",
+    "title": "MITRE ATT&CK M1026 Privileged Account Management (quản lý tài khoản đặc quyền)",
+    "summary": "Biện pháp giảm thiểu: hạn chế số tài khoản có đặc quyền và phạm vi đặc quyền, không cấp quyền quản trị hoặc quyền sao chép thư mục cho tài khoản dịch vụ khi không cần, rà soát định kỳ. Trong kịch bản mẫu, tài khoản sao lưu bị cấp nhầm quyền sao chép thư mục là lỗi cấu hình mà biện pháp này nhắm tới.",
+    "url": "https://attack.mitre.org/mitigations/M1026/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "M1026",
+      "mitigation",
+      "giảm thiểu",
+      "đặc quyền",
+      "privileged",
+      "quyền sao chép",
+      "dcsync",
+      "tài khoản quản trị",
+      "vô hiệu tài khoản"
+    ]
+  },
+  {
+    "id": "ATTACK-M1015",
+    "title": "MITRE ATT&CK M1015 Active Directory Configuration (cấu hình Active Directory)",
+    "summary": "Biện pháp giảm thiểu: cấu hình Active Directory để hạn chế lạm dụng, ví dụ rà soát quyền mở rộng trên đối tượng miền (quyền sao chép), và đổi mật khẩu tài khoản krbtgt hai lần khi nghi bị lộ để vô hiệu vé TGT tự tạo. Trong dự án tương ứng với hành động đổi khóa krbtgt trên miền mẫu, cần trưởng nhóm duyệt.",
+    "url": "https://attack.mitre.org/mitigations/M1015/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "M1015",
+      "mitigation",
+      "giảm thiểu",
+      "active directory",
+      "krbtgt",
+      "đổi khóa krbtgt",
+      "golden ticket",
+      "dcsync"
+    ]
+  },
+  {
+    "id": "ATTACK-M1040",
+    "title": "MITRE ATT&CK M1040 Behavior Prevention on Endpoint (chặn hành vi trên máy)",
+    "summary": "Biện pháp giảm thiểu: dùng phần mềm bảo vệ máy (EDR) có khả năng chặn hành vi nguy hiểm như mã hóa tệp hàng loạt hay xóa bản sao bóng, và cô lập máy khi phát hiện. Trong dự án tương ứng với hành động cô lập máy bằng EDR mẫu, cần trưởng nhóm duyệt.",
+    "url": "https://attack.mitre.org/mitigations/M1040/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "M1040",
+      "mitigation",
+      "giảm thiểu",
+      "EDR",
+      "cô lập máy",
+      "isolate",
+      "ransomware",
+      "endpoint"
+    ]
+  },
+  {
+    "id": "ATTACK-M1053",
+    "title": "MITRE ATT&CK M1053 Data Backup (sao lưu dữ liệu)",
+    "summary": "Biện pháp giảm thiểu: sao lưu dữ liệu định kỳ, lưu bản sao tách khỏi hệ thống chính (ngoại tuyến hoặc không ghi đè được) và thử khôi phục, để mã hóa dữ liệu hay xóa bản sao bóng không làm mất dữ liệu.",
+    "url": "https://attack.mitre.org/mitigations/M1053/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "M1053",
+      "mitigation",
+      "giảm thiểu",
+      "sao lưu",
+      "backup",
+      "khôi phục",
+      "ransomware"
+    ]
+  },
+  {
+    "id": "ATTACK-M1028",
+    "title": "MITRE ATT&CK M1028 Operating System Configuration (cấu hình hệ điều hành)",
+    "summary": "Biện pháp giảm thiểu: cấu hình hệ điều hành để hạn chế lạm dụng tính năng sẵn có, ví dụ giới hạn ai được chạy công cụ quản lý bản sao bóng và chế độ khôi phục.",
+    "url": "https://attack.mitre.org/mitigations/M1028/",
+    "source": "MITRE ATT&CK",
+    "tags": [
+      "M1028",
+      "mitigation",
+      "giảm thiểu",
+      "cấu hình hệ điều hành",
+      "bản sao bóng",
+      "vssadmin",
+      "bcdedit"
+    ]
+  },
+  {
+    "id": "PB-KERBEROAST",
+    "title": "Playbook dự án: Kerberoasting (R-KERBEROAST)",
+    "summary": "Một tài khoản xin vé RC4 cho từ 4 tài khoản dịch vụ trở lên trong 10 phút, hoặc vừa đăng nhập từ xa từ IP công cộng rồi xin vé hàng loạt, là Kerberoasting. Quản trị viên có phiên đặc quyền xin vé AES khi bảo trì, hay ứng dụng cũ chỉ hỗ trợ RC4, là vùng xám cần hỏi lịch bảo trì. Hành động cho phép trên miền mẫu: vô hiệu tài khoản đã xin vé, đặt lại mật khẩu các tài khoản dịch vụ bị xin vé.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "kerberoasting",
+      "R-KERBEROAST",
+      "vé RC4",
+      "tài khoản dịch vụ",
+      "đặt lại mật khẩu",
+      "vô hiệu tài khoản"
+    ]
+  },
+  {
+    "id": "PB-DCSYNC",
+    "title": "Playbook dự án: DCSync (R-DCSYNC)",
+    "summary": "Quyền sao chép thư mục bị dùng bởi tài khoản không phải DC là DCSync; tín hiệu loại này không bao giờ được tự động loại. Tài khoản đồng bộ danh tính chạy định kỳ từ cùng máy được giữ ở cần xác minh. Hành động cho phép trên miền mẫu: vô hiệu tài khoản, cô lập máy nguồn (không cô lập DC), đổi khóa krbtgt.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "dcsync",
+      "R-DCSYNC",
+      "sao chép thư mục",
+      "krbtgt",
+      "cô lập máy",
+      "không tự loại"
+    ]
+  },
+  {
+    "id": "PB-TICKET",
+    "title": "Playbook dự án: vé Kerberos tự tạo (R-TICKET)",
+    "summary": "Vé TGT có thời hạn từ 7 ngày trở lên, hoặc mã hóa RC4 khi các vé khác của miền là AES, hoặc bị DC từ chối sau khi đổi khóa krbtgt, là vé tự tạo. Vượt chính sách ít và mã hóa AES có thể do chính sách vừa đổi, cần hỏi lại. Hành động cho phép trên miền mẫu: đổi khóa krbtgt, cô lập máy, vô hiệu tài khoản.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "ticket_forgery",
+      "R-TICKET",
+      "golden ticket",
+      "thời hạn vé",
+      "krbtgt"
+    ]
+  },
+  {
+    "id": "PB-RANSOM",
+    "title": "Playbook dự án: mã hóa dữ liệu đòi tiền (R-RANSOM)",
+    "summary": "Một tiến trình đổi tên hàng loạt tệp sang phần mở rộng lạ, thả thư đòi tiền, hoặc xóa toàn bộ bản sao bóng, là mã hóa dữ liệu đòi tiền; tín hiệu loại này không bao giờ được tự động loại. Sao lưu, triển khai bản mới hay dọn bản sao bóng cũ ghi nhiều tệp nhưng giữ nguyên phần mở rộng, được giữ ở cần xác minh. Hành động cho phép trên máy mẫu: cô lập máy bằng EDR, vô hiệu tài khoản chạy tiến trình.",
+    "url": "docs/sop-incident-handling.md",
+    "source": "Playbook nội bộ dự án",
+    "tags": [
+      "playbook",
+      "ransomware",
+      "R-RANSOM",
+      "mã hóa",
+      "bản sao bóng",
+      "cô lập máy",
+      "sao lưu",
+      "không tự loại"
+    ]
+  }
+]

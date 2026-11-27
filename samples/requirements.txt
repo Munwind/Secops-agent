@@ -1,0 +1,5 @@
+# Ví dụ dự án Python có thư viện dính CVE
+Django==3.2.0
+requests==2.25.0
+PyYAML==5.3
+Jinja2==3.1.4

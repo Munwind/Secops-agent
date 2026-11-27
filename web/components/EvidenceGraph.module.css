@@ -1,0 +1,46 @@
+/* Màu nút theo loại đối tượng của đồ thị bằng chứng */
+.wrap {
+  --eg-incident: #1c1418;
+  --eg-finding: #b7791f;
+  --eg-ip: #c2560a;
+  --eg-device: #0f766e;
+  --eg-session: #7c3aed;
+  --eg-account: #2563eb;
+  --eg-recipient: #c4122f;
+  --eg-transaction: #6b7280;
+  --eg-merchant: #a50064;
+  --eg-cve: #7f1d1d;
+  --eg-asset: #0369a1;
+  --eg-edge: #8f8389;
+  --eg-label: var(--text);
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .wrap {
+    --eg-incident: #f3e8ee; --eg-finding: #e0a43a; --eg-ip: #f08a3e; --eg-device: #2dd4bf; --eg-session: #a78bfa;
+    --eg-account: #60a5fa; --eg-recipient: #f87171; --eg-transaction: #a3a3a3; --eg-merchant: #e5489d; --eg-cve: #fca5a5;
+    --eg-asset: #38bdf8; --eg-edge: #8a7a83;
+  }
+}
+:global(:root[data-theme="dark"]) .wrap {
+  --eg-incident: #f3e8ee; --eg-finding: #e0a43a; --eg-ip: #f08a3e; --eg-device: #2dd4bf; --eg-session: #a78bfa;
+  --eg-account: #60a5fa; --eg-recipient: #f87171; --eg-transaction: #a3a3a3; --eg-merchant: #e5489d; --eg-cve: #fca5a5;
+  --eg-asset: #38bdf8; --eg-edge: #8a7a83;
+}
+
+.canvas { overflow: auto; max-height: 640px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel-2); }
+.canvas svg { display: block; max-width: none; }  /* giữ kích thước thật, rộng hơn khung thì cuộn ngang */
+.legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.lg { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 2px 8px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--panel); cursor: pointer; }
+.lg.off { opacity: .4; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; align-items: start; }
+.panel { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; background: var(--panel); min-width: 0; }
+.panel dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; margin: 8px 0; }
+.panel dt { color: var(--muted); }
+.panel dd { margin: 0; overflow-wrap: anywhere; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12.5px; }
+.edge { cursor: pointer; }
+.node { cursor: pointer; }
+.node text { font-size: 11px; fill: var(--eg-label); pointer-events: none; }
+.colh { font-size: 11px; font-weight: 600; fill: var(--muted); text-transform: uppercase; letter-spacing: .04em; }

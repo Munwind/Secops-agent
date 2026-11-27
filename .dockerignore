@@ -1,0 +1,11 @@
+**/node_modules
+**/.next
+web/out
+backend/.venv
+**/__pycache__
+**/*.db
+**/*.db-*
+eval/dataset.jsonl
+tests/reports/e2e
+.env
+.git

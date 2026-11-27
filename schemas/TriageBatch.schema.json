@@ -1,0 +1,71 @@
+{
+  "$defs": {
+    "TriageVerdict": {
+      "description": "Log Anomaly Agent: phân loại một tín hiệu đáng ngờ.",
+      "properties": {
+        "signal_id": {
+          "title": "Signal Id",
+          "type": "string"
+        },
+        "is_attack": {
+          "title": "Is Attack",
+          "type": "boolean"
+        },
+        "attack_type": {
+          "default": "",
+          "title": "Attack Type",
+          "type": "string"
+        },
+        "technique": {
+          "default": "",
+          "title": "Technique",
+          "type": "string"
+        },
+        "severity": {
+          "default": "medium",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "explanation_vi": {
+          "minLength": 5,
+          "title": "Explanation Vi",
+          "type": "string"
+        }
+      },
+      "required": [
+        "signal_id",
+        "is_attack",
+        "explanation_vi"
+      ],
+      "title": "TriageVerdict",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "verdicts": {
+      "items": {
+        "$ref": "#/$defs/TriageVerdict"
+      },
+      "title": "Verdicts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "verdicts"
+  ],
+  "title": "TriageBatch",
+  "type": "object"
+}

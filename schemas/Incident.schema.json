@@ -1,0 +1,96 @@
+{
+  "$defs": {
+    "TimelineItem": {
+      "properties": {
+        "ts": {
+          "format": "date-time",
+          "title": "Ts",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "finding_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finding Id"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ts",
+        "text"
+      ],
+      "title": "TimelineItem",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Id"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "risk": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Risk",
+      "type": "integer"
+    },
+    "summary": {
+      "default": "",
+      "title": "Summary",
+      "type": "string"
+    },
+    "entities": {
+      "additionalProperties": true,
+      "title": "Entities",
+      "type": "object"
+    },
+    "timeline": {
+      "items": {
+        "$ref": "#/$defs/TimelineItem"
+      },
+      "title": "Timeline",
+      "type": "array"
+    },
+    "related_vulns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Related Vulns",
+      "type": "array"
+    }
+  },
+  "required": [
+    "title",
+    "risk"
+  ],
+  "title": "Incident",
+  "type": "object"
+}

@@ -1,0 +1,20 @@
+title: Dò mã giao dịch qua API (BOLA/IDOR)
+id: 3e9a1f7c-5b2d-4c6e-a1d8-7f4b2c9e0d03
+status: experimental
+description: Một tài khoản truy cập >= 10 mã giao dịch khác nhau trong 2 phút, >= 30% bị từ chối (rule R-ENUM; OWASP API1:2023 Broken Object Level Authorization)
+author: SecOps Agents
+logsource:
+  product: momo-mini
+  service: wallet-api
+detection:
+  selection:
+    endpoint|re: '/(payments|orders)/[A-Z]*\d+'
+    status:
+      - 403
+      - 404
+  timeframe: 2m
+  condition: selection | count(distinct endpoint) by user >= 10
+level: high
+tags:
+  - attack.collection
+  - attack.t1213

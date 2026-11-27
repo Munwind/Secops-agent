@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "action": {
+      "enum": [
+        "block_ip",
+        "lock_account",
+        "revoke_sessions",
+        "notify_user",
+        "notify_merchant"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "target": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Target",
+      "type": "string"
+    },
+    "reason": {
+      "minLength": 5,
+      "title": "Reason",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "action",
+    "target",
+    "reason"
+  ],
+  "title": "ActionProposal",
+  "type": "object"
+}

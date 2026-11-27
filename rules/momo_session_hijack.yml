@@ -1,0 +1,20 @@
+title: Một phiên đăng nhập được dùng từ IP hoặc thiết bị khác (phiên bị đánh cắp)
+id: 9c1d4e77-2b6a-4f3e-8a05-6d2f1b7c3e98
+status: experimental
+description: Cùng mã phiên (sid) xuất hiện từ 2 IP trở lên trong thời gian sống của phiên (12 giờ). Đổi cả thiết bị hoặc có thao tác tiền từ IP mới thì là tấn công. Rule R-HIJACK.
+author: SecOps Agents
+logsource:
+  category: application
+  product: ewallet
+detection:
+  selection:
+    extra.sid|exists: true
+  condition: selection | count(distinct ip) by extra.sid >= 2
+timeframe: 12h
+falsepositives:
+  - Điện thoại đổi mạng wifi sang 4G trong cùng phiên (cùng thiết bị, không thao tác tiền)
+level: critical
+tags:
+  - attack.defense_evasion
+  - attack.lateral_movement
+  - attack.t1550.004

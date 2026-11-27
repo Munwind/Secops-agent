@@ -1,0 +1,60 @@
+{
+  "$defs": {
+    "Component": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "ecosystem": {
+          "default": "",
+          "title": "Ecosystem",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "Component",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "kind": {
+      "default": "service",
+      "title": "Kind",
+      "type": "string"
+    },
+    "internet_facing": {
+      "default": false,
+      "title": "Internet Facing",
+      "type": "boolean"
+    },
+    "payment_flow": {
+      "default": false,
+      "title": "Payment Flow",
+      "type": "boolean"
+    },
+    "components": {
+      "items": {
+        "$ref": "#/$defs/Component"
+      },
+      "title": "Components",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "Asset",
+  "type": "object"
+}

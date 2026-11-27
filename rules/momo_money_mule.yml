@@ -1,0 +1,20 @@
+title: Nhiều người khác nhau chuyển tiền tới cùng một tài khoản nhận (tài khoản nhận tiền lừa đảo)
+id: 3f6b2a10-8c4e-4d7a-9b51-0e2d7c9a4f12
+status: experimental
+description: Trong 24 giờ có từ 3 người gửi khác nhau chuyển tới cùng một số tài khoản, phần lớn vừa thêm người nhận đó. Rule R-MULE, tầng thống kê (đếm theo cửa sổ, không biểu diễn hết bằng Sigma).
+author: SecOps Agents
+logsource:
+  category: application
+  product: ewallet
+detection:
+  selection:
+    event_type: transfer
+    result: success
+  condition: selection | count(distinct user) by extra.to >= 3
+timeframe: 24h
+falsepositives:
+  - Thu quỹ chung, tiền nhà, cửa hàng nhỏ nhận chuyển khoản từ khách quen
+level: high
+tags:
+  - attack.impact
+  - attack.t1657

@@ -1,0 +1,25 @@
+# Chạy toàn bộ trên máy: cp .env.example .env && docker compose up --build
+# Mở http://localhost:8000 (dashboard + API; tài liệu API ở /docs)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: secops
+      POSTGRES_PASSWORD: secops
+      POSTGRES_DB: secops
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U secops"]
+      interval: 3s
+      retries: 20
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://secops:secops@db:5432/secops
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:

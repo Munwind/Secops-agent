@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: #fff; color: #1f2430; }
+  #c { width: 1640px; padding: 36px 40px 30px; position: relative; }
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+  .sub { color: #5b6170; font-size: 16px; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: 1fr 320px; gap: 0 34px; margin-top: 22px; }
+  .box { border: 1.5px solid #c7ccd6; border-radius: 12px; padding: 14px 16px; background: #fff; }
+  .box b { display: block; font-size: 16.5px; font-weight: 600; margin-bottom: 5px; }
+  .box p { font-size: 13.5px; color: #4f5563; line-height: 1.5; }
+  .row { display: grid; gap: 18px; }
+  .r3 { grid-template-columns: 1fr 1.15fr .8fr; }
+  .r4 { grid-template-columns: repeat(4, 1fr); }
+  .r5 { grid-template-columns: repeat(5, 1fr); }
+  .ai { border-color: #2f6fd6; }
+  .ai-layer { border: 1.5px solid #2f6fd6; background: #f3f7fe; border-radius: 14px; padding: 14px 16px 16px; }
+  .ai-layer > .t { color: #1d5bc4; font-weight: 700; font-size: 16.5px; margin-bottom: 10px; }
+  .det { border: 1.5px dashed #9aa3b2; border-radius: 10px; padding: 9px 14px; font-size: 13.5px; color: #3b4150; background: #fff; margin: 12px 0; }
+  .det strong { font-weight: 600; }
+  .hum { border-color: #a50064; background: #fdf1f7; }
+  .hum b { color: #a50064; }
+  .prev { border-color: #a50064; }
+  .sim { border: 1.5px dashed #9aa3b2; border-radius: 14px; padding: 14px 16px 16px; background: #fafbfc; }
+  .sim > .t { font-weight: 600; font-size: 16.5px; margin-bottom: 10px; }
+  .sim > .t span { font-weight: 400; color: #5b6170; font-size: 13.5px; margin-left: 8px; }
+  .inner { border: 1.5px solid #d9dde4; border-radius: 16px; padding: 18px; background: #f7f8fa; }
+  .conn { display: flex; align-items: center; gap: 8px; height: 34px; color: #5b6170; font-size: 12.5px; padding-left: 14%; }
+  .conn i { display: inline-block; width: 2px; height: 26px; background: #8a92a3; position: relative; }
+  .conn i::after { content: ""; position: absolute; bottom: -2px; left: -4px; border: 5px solid transparent; border-top: 7px solid #8a92a3; }
+  .conn.up i::after { top: -8px; bottom: auto; border-top: 5px solid transparent; border-bottom: 7px solid #8a92a3; }
+  .conn.pink { color: #a50064; } .conn.pink i { background: #a50064; } .conn.pink i::after { border-top-color: #a50064; }
+  .conns .conn.c { padding-left: 0; justify-content: center; }
+  .side { display: flex; flex-direction: column; gap: 16px; }
+  .legend { font-size: 13.5px; color: #3b4150; }
+  .legend div { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .legend span { width: 30px; height: 18px; border-radius: 5px; display: inline-block; }
+  .foot { margin-top: 12px; font-size: 13.5px; color: #4f5563; font-weight: 500; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #e8effc; color: #1d5bc4; margin-left: 6px; vertical-align: 2px; }
+  .tag.p { background: #fbe3ef; color: #a50064; }
+  .arrowlbl { font-size: 12.5px; color: #5b6170; margin: 6px 0 6px 4px; }
+  .arrowlbl.pink { color: #a50064; font-weight: 500; }
+</style></head>
+<body><div id="c">
+  <h1>Hệ thống đa tác tử SecOps · Kiến trúc hệ thống</h1>
+  <div class="sub">Tác tử phân tích và đề xuất; chỉ khi trưởng nhóm ATTT bấm duyệt thì hệ thống mới hành động trên ví</div>
+
+  <div class="grid">
+    <div>
+      <div class="row r3">
+        <div class="box"><b>Đội ATTT</b><p>Trình duyệt · mỗi tài khoản một workspace riêng<br>Vai trò: trưởng nhóm (duyệt) · analyst (xem)</p></div>
+        <div class="box"><b>Hệ thống bên ngoài</b><p>SIEM, gateway, CI/CD đẩy log và SBOM<br>qua REST /api/v1 với API key</p></div>
+        <div class="box"><b>Nguồn lỗ hổng</b><p>CISA KEV · OSV.dev</p></div>
+      </div>
+      <div class="row r3 conns"><div class="conn c"><i></i> HTTPS</div><div class="conn c"><i></i> HTTPS + API key</div><div class="conn c"><i></i> JSON, mỗi giờ</div></div>
+
+      <div class="inner">
+        <div class="row r3">
+          <div class="box"><b>Dashboard · Next.js</b><p>Tổng quan · sự cố · chờ duyệt · truy vết<br>Lỗ hổng · tài sản · luật phát hiện<br>Popup sự cố mới, cập nhật trực tiếp qua SSE</p></div>
+          <div class="box"><b>Backend API · FastAPI</b><p>Đăng nhập, phân quyền, workspace tách biệt<br>Tải file phụ thuộc, file log · API công khai /api/v1<br>Duyệt / từ chối · truy vết · xuất IOC · audit log</p></div>
+          <div class="box"><b>Đồng bộ lỗ hổng</b><p>Job mỗi giờ<br>Snapshot dự phòng khi mất mạng</p></div>
+        </div>
+        <div class="row r3 conns"><div class="conn c"><i></i> đọc kết quả</div><div class="conn c"><i></i> log, SBOM, file tải lên · phát hiện mỗi 2 giây</div><div class="conn c"><i></i> CVE mới</div></div>
+
+        <div class="ai-layer">
+          <div class="t">Lớp tác tử · LangGraph <span class="tag">đề xuất → trưởng nhóm duyệt</span> &nbsp;<span style="font-weight:400;color:#4f5563;font-size:13.5px">load → detect → triage → persist → correlate</span></div>
+          <div class="row r4">
+            <div class="box ai"><b>Threat Intel</b><p>Trích sản phẩm, khoảng phiên bản từ advisory<br>Loại phiên bản không có trong văn bản gốc</p></div>
+            <div class="box ai"><b>Exposure</b><p>Khớp ECOSYSTEM/SemVer với SBOM<br>Ưu tiên CVSS + KEV + phơi nhiễm · hạn vá<br>Viết hướng xử lý</p></div>
+            <div class="box ai"><b>Log Anomaly</b><p>10 rule thống kê: dò mật khẩu, chiếm tài khoản, giả IPN, khai thác web, lừa chuyển tiền, đánh cắp phiên, dò OTP, lạm dụng tần suất, trang quản trị…<br>LLM phân loại vùng xám · gắn MITRE ATT&amp;CK</p></div>
+            <div class="box ai"><b>Rule Coverage</b><p>Đối chiếu kho rule Sigma với kỹ thuật và CVE<br>Soạn rule nháp, chạy thử 24 giờ<br>Đề xuất chỉnh ngưỡng khi báo nhầm nhiều</p></div>
+          </div>
+          <div class="det"><strong>Lớp tất định, không dùng LLM:</strong> so khớp phiên bản · ngưỡng thống kê và chống lách · playbook quyết ca rõ ràng · kiểm chữ ký HMAC của IPN · công thức điểm rủi ro · schema Pydantic</div>
+          <div class="box ai"><b>Tác tử điều phối</b><p>Gộp phát hiện thành sự cố theo IP, tài khoản, merchant, tài khoản nhận · điểm rủi ro 0–100 có bảng cách tính · nối sự cố cùng đối tượng ở mọi thời điểm<br>Đề xuất phản ứng và phòng ngừa trong danh sách cho phép theo loại tấn công, kèm dòng log làm bằng chứng · xuất báo cáo sự cố</p></div>
+        </div>
+        <div class="conn up" style="padding-left:30%"><i></i> đọc, ghi</div>
+
+        <div class="box"><b>PostgreSQL (online) · SQLite (local) · dữ liệu tách theo workspace</b><p>Log (giữ 3 ngày, cộng dồn theo ngày để xem 3 năm) · lỗ hổng · SBOM · phát hiện · sự cố · đề xuất · biện pháp phòng ngừa · audit log chỉ ghi thêm</p></div>
+        <div class="conn up" style="padding-left:30%"><i></i> log JSON của mọi request</div>
+
+        <div class="sim">
+          <div class="t">Ví mẫu<span>mô phỏng ví điện tử, dữ liệu giả, seed cố định · không kết nối MoMo thật</span></div>
+          <div class="row r5">
+            <div class="box"><b>Traffic nền</b><p>500 người dùng, 20 merchant<br>Có ca khó: quên mật khẩu, đổi máy, IPN gửi lại</p></div>
+            <div class="box"><b>Mô phỏng tấn công</b><p>11 kịch bản, chỉ chạy vào ví mẫu</p></div>
+            <div class="box"><b>API ví</b><p>Đăng nhập, OTP bổ sung, chuyển tiền<br>Hạn mức 100 triệu đ/ngày (theo MoMo FAQ)</p></div>
+            <div class="box"><b>Cổng thanh toán</b><p>Tạo thanh toán, gửi IPN<br>Chữ ký HMAC-SHA256</p></div>
+            <div class="box prev"><b>Lớp bảo vệ <span class="tag p">thực thi</span></b><p>Chặn IP · khóa tài khoản, hủy phiên · vá ảo · siết đăng nhập · chờ người nhận mới · chặn nhận tiền</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot">Render (backend + PostgreSQL) · Vercel (dashboard) · GitHub Actions, gitleaks · chạy local bằng CHAY-DEMO.bat</div>
+    </div>
+
+    <div class="side">
+      <div class="legend"><b style="font-size:15px">Chú thích</b>
+        <div><span style="border:1.5px solid #2f6fd6;background:#f3f7fe"></span>Thành phần dùng LLM</div>
+        <div><span style="border:1.5px solid #a50064;background:#fdf1f7"></span>Con người quyết định / thực thi</div>
+        <div><span style="border:1.5px dashed #9aa3b2"></span>Tất định hoặc mô phỏng</div>
+      </div>
+      <div style="height:150px"></div>
+      <div class="box ai"><b>AI harness</b><p>NVIDIA NIM, chuẩn OpenAI<br>Giới hạn request/phút · xoay nhiều key khi 429 · làn ưu tiên thấp cho việc nền · cache<br>Kiểm schema, sai thì thử lại 1 lần<br>LLM không trả lời: dùng playbook và rule, phân tích lại sau</p></div>
+      <div class="arrowlbl" style="text-align:center">⇅ tác tử gọi LLM qua harness</div>
+      <div class="box hum"><b>Trưởng nhóm ATTT duyệt</b><p>Hành động phản ứng và phòng ngừa · rule mới · chỉnh ngưỡng · tạm chấp nhận rủi ro (có lý do, có hạn)<br>Không duyệt thì không hành động<br>Mọi quyết định vào audit log</p></div>
+      <div class="arrowlbl pink" style="text-align:center">↓ thực thi khi được duyệt</div>
+      <div style="flex:1"></div>
+      <div class="box hum" style="background:#fff"><b>Nguyên tắc</b><p>Báo thừa còn hơn bỏ sót · không đăng nhập hay giữ mật khẩu khách hàng · log khách đưa vào chỉ được phân tích, không điều khiển ví</p></div>
+    </div>
+  </div>
+</div></body></html>

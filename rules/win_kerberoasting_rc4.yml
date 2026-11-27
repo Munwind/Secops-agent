@@ -1,0 +1,26 @@
+title: Một tài khoản xin nhiều vé dịch vụ RC4 trong thời gian ngắn (Kerberoasting)
+id: 95763fe1-9071-4dd4-a602-d6232c6b9466
+status: experimental
+description: Event 4769 có kiểu mã hóa vé 0x17 (RC4) tới tài khoản dịch vụ (không phải tài khoản máy, không phải krbtgt); từ 4 tài khoản dịch vụ khác nhau trong 10 phút cho cùng người xin thì báo. Rule R-KERBEROAST (thêm nhánh >= 8 dịch vụ bất kể kiểu mã hóa).
+author: SecOps Agents
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+    Status: '0x0'
+  filter_machine:
+    ServiceName|endswith: '$'
+  filter_krbtgt:
+    ServiceName: krbtgt
+  condition: selection and not filter_machine and not filter_krbtgt | count(distinct ServiceName) by TargetUserName >= 4
+timeframe: 10m
+falsepositives:
+  - Ứng dụng cũ chỉ hỗ trợ RC4 đọc nhiều dịch vụ cũ
+  - Quản trị viên bảo trì nhiều dịch vụ
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1558.003

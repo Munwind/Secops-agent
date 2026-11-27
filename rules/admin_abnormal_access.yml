@@ -1,0 +1,22 @@
+title: Truy cập bất thường vào trang quản trị
+id: 2f9c6d54-3a81-4b7e-8d20-5e1a7c4b9f63
+status: experimental
+description: Tài khoản không có quyền gọi trang quản trị từ 3 lần bị từ chối, hoặc quản trị viên gọi từ 30 lần trong 10 phút. Rule R-ADMIN.
+author: SecOps Agents
+logsource:
+  category: application
+  product: ewallet
+detection:
+  selection:
+    event_type: admin
+    status:
+      - 401
+      - 403
+  condition: selection | count() by user >= 3
+timeframe: 10m
+falsepositives:
+  - Nhân viên mới chưa được cấp quyền
+level: high
+tags:
+  - attack.privilege_escalation
+  - attack.t1078

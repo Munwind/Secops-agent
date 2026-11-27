@@ -1,0 +1,97 @@
+{
+ "at": "27/11/2026 16:11",
+ "web": "http://127.0.0.1:8000",
+ "results": [
+  {
+   "id": "UI-01",
+   "name": "Thanh điều hướng có 4 nhóm và 16 màn hình đúng tên",
+   "result": "PASS",
+   "note": "4 nhóm, 16 màn hình",
+   "seconds": 0.0
+  },
+  {
+   "id": "UI-02",
+   "name": "Thẻ tài khoản: hiện tên, vai trò; tự đóng khi bấm ra ngoài hoặc nhấn Esc",
+   "result": "PASS",
+   "note": "mở bằng biểu tượng; đóng khi bấm ra ngoài, nhấn Esc, chuyển mục",
+   "seconds": 1.1
+  },
+  {
+   "id": "UI-03",
+   "name": "Hồ sơ cá nhân hiện tên, vai trò, email và bảng quyền",
+   "result": "PASS",
+   "note": "có tên, vai trò, email, đổi mật khẩu, bảng quyền",
+   "seconds": 1.3
+  },
+  {
+   "id": "UI-04",
+   "name": "Thêm người dùng bằng email công ty, không nhập mật khẩu",
+   "result": "PASS",
+   "note": "không có ô mật khẩu; tạo bằng email công ty; hiện mật khẩu tạm một lần",
+   "seconds": 2.9
+  },
+  {
+   "id": "UI-05",
+   "name": "Cài đặt: trưởng nhóm chỉnh được ngưỡng thông báo sự cố",
+   "result": "PASS",
+   "note": "trưởng nhóm chỉnh được ngưỡng thông báo",
+   "seconds": 1.2
+  },
+  {
+   "id": "UI-06",
+   "name": "Biểu đồ và bảng số liệu ở Tổng quan không tràn khỏi thẻ",
+   "result": "PASS",
+   "note": "mở cả ba bảng số liệu, không phần tử nào tràn khỏi thẻ",
+   "seconds": 1.9
+  },
+  {
+   "id": "UI-09",
+   "name": "Bảng Lỗ hổng kéo dài hết trang, không bị bó trong khung cuộn",
+   "result": "PASS",
+   "note": "bảng cao 8235px, không bị bó trong khung cuộn",
+   "seconds": 1.3
+  },
+  {
+   "id": "UI-07",
+   "name": "Vai Tier 1 (giám sát viên) không duyệt được việc vượt thẩm quyền, không quản lý người dùng, không đổi cài đặt",
+   "result": "PASS",
+   "note": "không có nút Duyệt, không thêm được người dùng, không đổi được cài đặt",
+   "seconds": 3.8
+  },
+  {
+   "id": "UI-10",
+   "name": "Tier 1 phân loại đề xuất rồi chuyển Tier 2",
+   "result": "PASS",
+   "note": "4 đề xuất chờ phân loại, xác nhận 1 và chuyển Tier 2",
+   "seconds": 7.6
+  },
+  {
+   "id": "UI-13",
+   "name": "Tier 2 tự duyệt việc trong thẩm quyền (ảnh hưởng khách hàng), không đẩy lên Tier 3",
+   "result": "PASS",
+   "note": "thấy đúng 1 đề xuất Tier 1 chuyển lên, việc ảnh hưởng khách nằm trong thẩm quyền nên tự duyệt",
+   "seconds": 2.9
+  },
+  {
+   "id": "UI-11",
+   "name": "Tier 3 không bị làm phiền bởi việc trong thẩm quyền Tier 1, Tier 2",
+   "result": "PASS",
+   "note": "hàng đợi Tier 3 trống: việc ảnh hưởng khách hàng đã được Tier 2 duyệt, Tier 3 chỉ nhận việc tác động hạ tầng",
+   "seconds": 1.3
+  },
+  {
+   "id": "UI-12",
+   "name": "Hỏi log bằng ngôn ngữ tự nhiên, xem và sửa bộ lọc rồi chạy lại",
+   "result": "PASS",
+   "note": "hỏi bằng câu tiếng Việt, thấy bộ lọc, sửa tay rồi chạy lại",
+   "seconds": 3.5
+  },
+  {
+   "id": "UI-08",
+   "name": "Trưởng nhóm xóa được tài khoản vừa tạo",
+   "result": "PASS",
+   "note": "đã xóa tài khoản thử",
+   "seconds": 0.1
+  }
+ ]
+}

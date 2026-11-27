@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hướng dẫn sử dụng – Hệ thống đa tác tử SecOps</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Be Vietnam Pro", "Segoe UI", sans-serif; color: #1c1418; font-size: 9.9pt; line-height: 1.4; }
+  .page { width: 210mm; height: 297mm; padding: 11mm 14mm 9mm; display: flex; flex-direction: column; gap: 3.2mm; overflow: hidden; }
+  header { background: #1f0a18; color: #fff; border-radius: 10px; padding: 5mm 7mm; border-left: 5px solid #a50064; }
+  header .ey { font-size: 8.5pt; letter-spacing: .1em; text-transform: uppercase; color: #ff7fc4; font-weight: 700; }
+  header h1 { margin: 1.5mm 0 1mm; font-size: 17pt; line-height: 1.2; }
+  header p { margin: 0; color: #e6d3df; font-size: 9.5pt; }
+  h2 { font-size: 11pt; margin: 0 0 1.5mm; color: #a50064; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .box { border: 1px solid #e8e2e5; border-radius: 8px; padding: 3.2mm 4.5mm; }
+  .link { font-size: 12pt; font-weight: 700; color: #1c1418; word-break: break-all; }
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  td, th { text-align: left; padding: 1.4mm 2mm; border-bottom: 1px solid #eee; }
+  th { color: #6e6168; font-weight: 600; font-size: 8.5pt; text-transform: uppercase; }
+  code { font-family: Consolas, monospace; font-size: 9.2pt; background: #faf8f9; border: 1px solid #e8e2e5; border-radius: 4px; padding: 0 3px; }
+  ol { margin: 0; padding-left: 0; list-style: none; counter-reset: s; }
+  ol li { counter-increment: s; position: relative; padding: 0 0 1.6mm 9mm; }
+  ol li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: #a50064; color: #fff; font-weight: 700; font-size: 9pt; display: grid; place-items: center; }
+  ol li b { display: block; }
+  pre { margin: 1.2mm 0 0; background: #1f0a18; color: #f3e3ec; border-radius: 6px; padding: 2.4mm 3.5mm; font-size: 7.8pt; white-space: pre-wrap; word-break: break-all; }
+  .note { font-size: 8.8pt; color: #6e6168; }
+  footer { margin-top: auto; font-size: 8.5pt; color: #6e6168; border-top: 1px solid #e8e2e5; padding-top: 2.5mm; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="ey">MoMo Tech Contest 2026 · Nhóm ST5K · Hướng dẫn sử dụng</div>
+    <h1>Hệ thống đa tác tử SecOps</h1>
+    <p>Hệ thống đa tác tử giám sát an ninh dành cho đội ATTT của ví điện tử. Đối chiếu lỗ hổng với thư viện đang dùng, phát hiện tấn công vào ví, AD và máy chủ bằng 15 luật, đề xuất xử lý và phòng ngừa kèm bằng chứng, truy vết theo IP hoặc tài khoản. Mọi hành động cần người đủ thẩm quyền duyệt (tài khoản giám khảo là Quản lý ATTT, duyệt được mọi việc).</p>
+  </header>
+
+  <div class="grid">
+    <div class="box">
+      <h2>Truy cập</h2>
+      <div class="link">{{WEB_URL}}</div>
+      <div class="note">Chrome trên máy tính, màn hình từ 1366px. Tài liệu API: {{API_URL}}/docs</div>
+    </div>
+    <div class="box">
+      <h2>Tài khoản (mỗi giám khảo một workspace riêng)</h2>
+      <table>
+        <tr><th>Tên đăng nhập</th><th>Mật khẩu</th></tr>
+        <tr><td><code>giamkhao</code> · <code>giamkhao2</code> · <code>giamkhao3</code></td><td><code>{{PASSWORD}}</code></td></tr>
+      </table>
+      <div class="note">Sai mật khẩu 5 lần thì khóa 5 phút. Dữ liệu ví là dữ liệu giả.</div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>6 bước trải nghiệm (khoảng 6 phút)</h2>
+    <ol>
+      <li><b>Tổng quan và Lỗ hổng</b>Xem số lỗ hổng đánh trúng tài sản của ví mẫu. Vào tab <b style="display:inline">Lỗ hổng</b>, bấm một dòng có nhãn KEV để xem hạn vá và cách xử lý.</li>
+      <li><b>Tấn công từ bên ngoài</b>Bảng điều khiển tấn công là chương trình riêng, chạy trên máy của bạn và gửi request thật vào ví mẫu. Giải nén mã nguồn, chạy <code>CHAY-DEMO.bat</code> rồi <code>TAN-CONG-DEMO.bat</code> (Windows, cần Python 3.10+ và Node.js 18+), bấm "Chiếm tài khoản từ máy giả lập". Sau 5–20 giây có popup sự cố ở góc dưới phải; bấm "Xem ngay" để xem điểm rủi ro kèm cách tính, tác động nghiệp vụ, dòng log bằng chứng.</li>
+      <li><b>Duyệt xử lý</b>Trong sự cố, bấm Duyệt "Khóa tạm tài khoản" và "Gửi cảnh báo người dùng". Tab <b style="display:inline">Nhật ký</b> ghi lại ai duyệt, lúc nào. Tab <b style="display:inline">Khách hàng &amp; merchant</b> cho thấy tài khoản đã khóa tạm, phiên đã hủy và khách đã nhận cảnh báo.</li>
+      <li><b>Ngăn chặn và truy vết</b>Trên bảng điều khiển tấn công, chạy "Dò khai thác lỗ hổng web" rồi trong SecOps duyệt "Bật vá ảo": chạy lại thì payload bị chặn. Chạy "Đánh cắp phiên đăng nhập", trong sự cố bấm vào IP để mở tab <b style="display:inline">Truy vết</b> và lần sang tài khoản liên quan.</li>
+      <li><b>Dùng dữ liệu của bạn</b>Tab <b style="display:inline">Dữ liệu của bạn</b>: tải lên <code>package.json</code>, <code>requirements.txt</code>, <code>pom.xml</code>, <code>go.mod</code> hoặc file log (Nginx/Apache, JSON lines, CSV). File mẫu có trong thư mục <code>samples/</code> của mã nguồn.</li>
+      <li><b>Đặt lại</b>Trên bảng điều khiển tấn công, bấm "Đặt lại ví mẫu" để xóa sự cố, đề xuất, chặn IP, biện pháp phòng ngừa và quay về trạng thái đầu. Dữ liệu nền và lỗ hổng được giữ nguyên.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <h2>Gửi log từ hệ thống của bạn qua API</h2>
+    <div>Tab <b>API</b> → "Tạo API key". Sau đó (thay <code>KEY</code>):</div>
+<pre>curl -X POST {{API_URL}}/api/v1/logs -H "X-API-Key: KEY" -H "Content-Type: application/json" \
+  -d '{"logs":[{"ts":"2026-12-01T08:00:00Z","ip":"198.18.0.9","user":"a","endpoint":"/api/login","method":"POST","status":401}]}'
+curl {{API_URL}}/api/v1/incidents -H "X-API-Key: KEY"</pre>
+    <div class="note">Tối đa 1.000 dòng mỗi lần, 60 request mỗi phút cho mỗi key. Sai hoặc thiếu key trả 401.</div>
+  </div>
+
+  <footer>
+    Kết quả phân tích có thể sai và cần người kiểm tra. Mô hình ngôn ngữ: NVIDIA (nemotron-3.5-lightning). Công cụ phát triển: Claude Code. Mã nguồn và README: file .zip đính kèm.
+  </footer>
+</div>
+</body>
+</html>

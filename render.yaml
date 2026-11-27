@@ -1,0 +1,38 @@
+# Render Blueprint: dựng lại backend + DB trên tài khoản Render mới (NFR-6).
+# Render free: 1 web service (gộp API + agent + MoMo thu nhỏ + tác vụ nền) + 1 Postgres free (hết hạn sau 30 ngày).
+services:
+  - type: web
+    name: secops-agents
+    # Build bằng Dockerfile: một service phục vụ cả dashboard (Next.js export) lẫn API, chung một link.
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    autoDeploy: false   # chỉ deploy khi CI xanh (CI gọi deploy hook)
+    envVars:
+      - key: PYTHONUTF8
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: secops-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: OPS_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: LLM_MODEL
+        value: nvidia/nemotron-3.5-lightning-30b-a3b
+      - key: LLM_RPM
+        value: "30"
+databases:
+  - name: secops-db
+    plan: free
+    region: singapore

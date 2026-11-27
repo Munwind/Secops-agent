@@ -1,0 +1,20 @@
+title: Một IP gọi API với tần suất bất thường
+id: 8b7a2c90-1e5f-4d63-a0b4-6c9d3f2e8a41
+status: experimental
+description: Từ 100 request trở lên từ một IP trong 60 giây, không tính IPN của cổng thanh toán. Rule R-RATE.
+author: SecOps Agents
+logsource:
+  category: webserver
+detection:
+  selection:
+    event_type|contains: ''
+  filter:
+    event_type: ipn
+  condition: selection and not filter | count() by ip >= 100
+timeframe: 60s
+falsepositives:
+  - Mạng công ty hoặc đối tác tích hợp dùng chung một IP
+level: medium
+tags:
+  - attack.impact
+  - attack.t1499.003

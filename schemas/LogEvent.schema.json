@@ -1,0 +1,82 @@
+{
+  "description": "Một dòng log đã chuẩn hóa.",
+  "properties": {
+    "ts": {
+      "format": "date-time",
+      "title": "Ts",
+      "type": "string"
+    },
+    "user": {
+      "default": "",
+      "title": "User",
+      "type": "string"
+    },
+    "ip": {
+      "default": "",
+      "title": "Ip",
+      "type": "string"
+    },
+    "device": {
+      "default": "",
+      "title": "Device",
+      "type": "string"
+    },
+    "method": {
+      "default": "",
+      "title": "Method",
+      "type": "string"
+    },
+    "endpoint": {
+      "default": "",
+      "title": "Endpoint",
+      "type": "string"
+    },
+    "status": {
+      "default": 0,
+      "title": "Status",
+      "type": "integer"
+    },
+    "result": {
+      "default": "",
+      "enum": [
+        "success",
+        "fail",
+        "error",
+        ""
+      ],
+      "title": "Result",
+      "type": "string"
+    },
+    "event_type": {
+      "default": "other",
+      "enum": [
+        "login",
+        "logout",
+        "balance",
+        "transfer",
+        "beneficiary_add",
+        "ipn",
+        "order_view",
+        "admin",
+        "other"
+      ],
+      "title": "Event Type",
+      "type": "string"
+    },
+    "latency_ms": {
+      "default": 0,
+      "title": "Latency Ms",
+      "type": "number"
+    },
+    "extra": {
+      "additionalProperties": true,
+      "title": "Extra",
+      "type": "object"
+    }
+  },
+  "required": [
+    "ts"
+  ],
+  "title": "LogEvent",
+  "type": "object"
+}
